@@ -1,0 +1,812 @@
+{
+ "show": "Table Talk",
+ "episode": "Episode 0 · Start here: The map",
+ "n": 0,
+ "week": "Start here",
+ "title": "The map",
+ "blurb": "The whole course in one listen: every week's big idea, its key words, and how to use the season.",
+ "takeaways": [
+  "A database organizes information so you can ask it questions, and rows are things while columns are facts.",
+  "The route: ask one table, connect tables, design your own, write, view, speed up, scale up, then build your own.",
+  "Every week stands on the one before it, so the order matters.",
+  "Listen to an episode before that week's lessons, then practise hands-on, and make the final project your own."
+ ],
+ "src": "/media/pod/ep00.mp3",
+ "total": 753.95,
+ "sections": [
+  {
+   "id": "cold",
+   "title": "Cold open: a map that's wrong on purpose",
+   "start": 0.0,
+   "dur": 50.23
+  },
+  {
+   "id": "intro",
+   "title": "Welcome",
+   "start": 56.063,
+   "dur": 22.75
+  },
+  {
+   "id": "route",
+   "title": "The course in one breath",
+   "start": 79.163,
+   "dur": 86.01
+  },
+  {
+   "id": "ask",
+   "title": "Weeks zero and one: asking and connecting",
+   "start": 169.706,
+   "dur": 85.52
+  },
+  {
+   "id": "build",
+   "title": "Weeks two and three: building and writing",
+   "start": 256.326,
+   "dur": 80.84
+  },
+  {
+   "id": "shape",
+   "title": "Weeks four and five: views and speed",
+   "start": 341.699,
+   "dur": 89.59
+  },
+  {
+   "id": "scale",
+   "title": "Week six and the final project",
+   "start": 432.389,
+   "dur": 71.24
+  },
+  {
+   "id": "think",
+   "title": "Your turn: a database of your life",
+   "start": 508.162,
+   "dur": 44.69
+  },
+  {
+   "id": "answer",
+   "title": "Answer: which stops you need",
+   "start": 558.385,
+   "dur": 52.53
+  },
+  {
+   "id": "use",
+   "title": "How to use this season",
+   "start": 612.015,
+   "dur": 68.58
+  },
+  {
+   "id": "recap",
+   "title": "Three things to remember",
+   "start": 685.128,
+   "dur": 42.66
+  },
+  {
+   "id": "outro",
+   "title": "Next time",
+   "start": 728.138,
+   "dur": 21.67
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.0,
+   "who": "Nora",
+   "text": "Picture the map of a big city's subway. Coloured lines, neat angles, stations spaced out evenly.",
+   "section": "cold"
+  },
+  {
+   "t": 6.13,
+   "who": "Sam",
+   "text": "Sure. I've stared at one of those for many confused minutes.",
+   "section": "cold"
+  },
+  {
+   "t": 9.97,
+   "who": "Nora",
+   "text": "Here's the thing. That kind of map is wrong on purpose. In the early nineteen thirties, a draughtsman named Harry Beck redrew the map of the London Underground. He threw out the real distances and the real bends of the lines.",
+   "section": "cold"
+  },
+  {
+   "t": 24.35,
+   "who": "Sam",
+   "text": "Wait. He threw out the geography? On a map?",
+   "section": "cold"
+  },
+  {
+   "t": 27.1,
+   "who": "Nora",
+   "text": "He kept only what a rider needs. Which line you're on, where the lines meet, and the order of the stops. Passengers loved it. And transit maps all over the world still follow his idea.",
+   "section": "cold"
+  },
+  {
+   "t": 38.85,
+   "who": "Sam",
+   "text": "So the best map isn't the one with every detail.",
+   "section": "cold"
+  },
+  {
+   "t": 41.92,
+   "who": "Nora",
+   "text": "It's the one that shows how things connect. And that's today. Not every street of the course. Just the lines, and where they meet.",
+   "section": "cold"
+  },
+  {
+   "t": 56.06,
+   "who": "Nora",
+   "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora, and I'll be your guide. I know this material well, and I love a good everyday analogy.",
+   "section": "intro"
+  },
+  {
+   "t": 66.83,
+   "who": "Sam",
+   "text": "And I'm Sam. I'm learning this right alongside you, so I'll ask the obvious questions. And sometimes guess wrong.",
+   "section": "intro"
+  },
+  {
+   "t": 74.48,
+   "who": "Nora",
+   "text": "Which is how everyone learns. Episode zero: start here. The map.",
+   "section": "intro"
+  },
+  {
+   "t": 79.16,
+   "who": "Sam",
+   "text": "Okay so a map of what exactly?",
+   "section": "route"
+  },
+  {
+   "t": 81.22,
+   "who": "Nora",
+   "text": "Of the whole course. It's called CS50's Introduction to Databases with SQL. It's from Harvard, and it's free online. Seven weeks of lectures, then a final project of your own.",
+   "section": "route"
+  },
+  {
+   "t": 93.22,
+   "who": "Sam",
+   "text": "And this show follows it?",
+   "section": "route"
+  },
+  {
+   "t": 94.94,
+   "who": "Nora",
+   "text": "One episode per week, plus one for the project. And a small warning. The course counts its weeks from zero. So the first week is week zero.",
+   "section": "route"
+  },
+  {
+   "t": 104.47,
+   "who": "Sam",
+   "text": "Of course it does. Very computer science.",
+   "section": "route"
+  },
+  {
+   "t": 107.28,
+   "who": "Nora",
+   "text": "Very. Now one sentence to hold on to. A database is a way of organizing information so you can ask it questions.",
+   "section": "route"
+  },
+  {
+   "t": 114.97,
+   "who": "Sam",
+   "text": "Like the contacts on my phone?",
+   "section": "route"
+  },
+  {
+   "t": 117.02,
+   "who": "Nora",
+   "text": "Exactly like that. Each person is a row. Each fact about them is a column. Name, number, birthday. Rows are things, columns are facts.",
+   "section": "route"
+  },
+  {
+   "t": 126.21,
+   "who": "Sam",
+   "text": "Rows are things, columns are facts. Got it.",
+   "section": "route"
+  },
+  {
+   "t": 129.16,
+   "who": "Nora",
+   "text": "And SQL, which people say as S Q L or as sequel, is the language you ask in. A query is just a question.",
+   "section": "route"
+  },
+  {
+   "t": 136.3,
+   "who": "Sam",
+   "text": "So what's the route?",
+   "section": "route"
+  },
+  {
+   "t": 137.67,
+   "who": "Nora",
+   "text": "Here's the whole course in one breath. First you ask one table questions. Then you connect tables. Then you design your own. Then you change the data safely. Then you save your questions as views.",
+   "section": "route"
+  },
+  {
+   "t": 151.11,
+   "who": "Sam",
+   "text": "Keep going.",
+   "section": "route"
+  },
+  {
+   "t": 151.87,
+   "who": "Nora",
+   "text": "Then you make it fast, and safe for many people at once. Then you take it to bigger systems. And then you build your own.",
+   "section": "route"
+  },
+  {
+   "t": 160.17,
+   "who": "Sam",
+   "text": "That's a lot of thens.",
+   "section": "route"
+  },
+  {
+   "t": 161.67,
+   "who": "Nora",
+   "text": "On purpose. Every week stands on the one before it.",
+   "section": "route"
+  },
+  {
+   "t": 169.71,
+   "who": "Sam",
+   "text": "Okay. First stop. Week zero.",
+   "section": "ask"
+  },
+  {
+   "t": 171.64,
+   "who": "Nora",
+   "text": "Querying. Asking one table questions. The course hands you a real table. The books longlisted for the International Booker Prize, a big prize for fiction translated into English.",
+   "section": "ask"
+  },
+  {
+   "t": 183.9,
+   "who": "Sam",
+   "text": "A reading list. Nice.",
+   "section": "ask"
+  },
+  {
+   "t": 185.35,
+   "who": "Nora",
+   "text": "The words you'll meet are select, which picks the columns you want. Where, which picks the rows. And null, which means a value is missing. Not zero. Just nothing there.",
+   "section": "ask"
+  },
+  {
+   "t": 196.93,
+   "who": "Sam",
+   "text": "So select is the what, and where is the which.",
+   "section": "ask"
+  },
+  {
+   "t": 200.1,
+   "who": "Nora",
+   "text": "Nice. Think of a good librarian. You don't ask for every card in the catalogue. You ask for just the titles from one year.",
+   "section": "ask"
+  },
+  {
+   "t": 208.5,
+   "who": "Sam",
+   "text": "And week one?",
+   "section": "ask"
+  },
+  {
+   "t": 209.4,
+   "who": "Nora",
+   "text": "Relating. One table isn't enough. Books have authors, and one author can write many books. So authors get their own table, books get theirs, and you link them.",
+   "section": "ask"
+  },
+  {
+   "t": 220.36,
+   "who": "Sam",
+   "text": "Link them how?",
+   "section": "ask"
+  },
+  {
+   "t": 221.32,
+   "who": "Nora",
+   "text": "With keys. A primary key is the one column that's unique for every row. Like a library card number. Two people can share a name, never a card number. A foreign key is that number written into another table, pointing back.",
+   "section": "ask"
+  },
+  {
+   "t": 236.55,
+   "who": "Sam",
+   "text": "So a book's row just says author number seven.",
+   "section": "ask"
+  },
+  {
+   "t": 239.72,
+   "who": "Nora",
+   "text": "Exactly. You'll also meet joins, which stitch tables together for one question, and phrases like one to many and many to many.",
+   "section": "ask"
+  },
+  {
+   "t": 248.4,
+   "who": "Sam",
+   "text": "Sounds like a dating app.",
+   "section": "ask"
+  },
+  {
+   "t": 250.13,
+   "who": "Nora",
+   "text": "Close enough. Week zero, you ask one table. Week one, you ask across many.",
+   "section": "ask"
+  },
+  {
+   "t": 256.33,
+   "who": "Sam",
+   "text": "So far we're using someone else's tables though.",
+   "section": "build"
+  },
+  {
+   "t": 259.49,
+   "who": "Nora",
+   "text": "Week two changes that. Designing. You plan your own database. The course uses Boston's subway, with riders, stations and fare cards.",
+   "section": "build"
+  },
+  {
+   "t": 268.19,
+   "who": "Sam",
+   "text": "Where do you even start?",
+   "section": "build"
+  },
+  {
+   "t": 269.77,
+   "who": "Nora",
+   "text": "With a schema. That's the plan of a database. Which tables exist, which columns they have, what type of data goes in each. Like a floor plan before you build a house.",
+   "section": "build"
+  },
+  {
+   "t": 280.7,
+   "who": "Sam",
+   "text": "Walls before furniture.",
+   "section": "build"
+  },
+  {
+   "t": 282.22,
+   "who": "Nora",
+   "text": "Right. You'll hear normalizing, which means each kind of thing gets its own table, so nothing is typed twice. And constraints, rules the database enforces for you. Think of a bouncer turning bad data away at the door.",
+   "section": "build"
+  },
+  {
+   "t": 296.52,
+   "who": "Sam",
+   "text": "I like a bouncer.",
+   "section": "build"
+  },
+  {
+   "t": 297.64,
+   "who": "Nora",
+   "text": "Then week three. Writing. Putting data in, changing it, taking it out. The words are insert, update and delete.",
+   "section": "build"
+  },
+  {
+   "t": 304.95,
+   "who": "Sam",
+   "text": "Sounds simple.",
+   "section": "build"
+  },
+  {
+   "t": 305.87,
+   "who": "Nora",
+   "text": "Dangerously simple. A delete with no where removes every row in the table. So the sentence to keep is this. Delete and update need a where, or they touch every row.",
+   "section": "build"
+  },
+  {
+   "t": 316.68,
+   "who": "Sam",
+   "text": "Noted. Very noted.",
+   "section": "build"
+  },
+  {
+   "t": 317.86,
+   "who": "Nora",
+   "text": "You'll also meet triggers, which run by themselves whenever data changes. And soft deletion. That's like the recently deleted album on your phone. Hidden, but you can still bring it back.",
+   "section": "build"
+  },
+  {
+   "t": 330.18,
+   "who": "Sam",
+   "text": "So week two you build the house, and week three you move in.",
+   "section": "build"
+  },
+  {
+   "t": 334.14,
+   "who": "Nora",
+   "text": "Nicely put. Design it, then fill it carefully.",
+   "section": "build"
+  },
+  {
+   "t": 341.7,
+   "who": "Sam",
+   "text": "Okay. Week four?",
+   "section": "shape"
+  },
+  {
+   "t": 342.78,
+   "who": "Nora",
+   "text": "Viewing. You'll notice you ask the same long question again and again. So you save it and give it a name. That's a view. A saved query you can treat like a table.",
+   "section": "shape"
+  },
+  {
+   "t": 353.76,
+   "who": "Sam",
+   "text": "Like a favourite search I never have to retype.",
+   "section": "shape"
+  },
+  {
+   "t": 356.95,
+   "who": "Nora",
+   "text": "Exactly. And a view doesn't copy the data. Think of a museum gallery. Same collection, just shown a particular way. You'll also meet the CTE, a common table expression. It's like a view that lives for one single query.",
+   "section": "shape"
+  },
+  {
+   "t": 371.72,
+   "who": "Sam",
+   "text": "And week five?",
+   "section": "shape"
+  },
+  {
+   "t": 372.67,
+   "who": "Nora",
+   "text": "Optimizing. Two halves. First, speed. To find a recipe in a cookbook, you don't read every page. You check the index at the back. Databases have indexes too. They turn a slow scan into a fast search.",
+   "section": "shape"
+  },
+  {
+   "t": 386.16,
+   "who": "Sam",
+   "text": "So why not index everything?",
+   "section": "shape"
+  },
+  {
+   "t": 388.05,
+   "who": "Nora",
+   "text": "Because indexes cost space, and they slow down writing. That trade-off is the heart of that episode. The second half is safety, when lots of people change data at the same moment.",
+   "section": "shape"
+  },
+  {
+   "t": 400.18,
+   "who": "Sam",
+   "text": "Like everyone buying concert tickets at once.",
+   "section": "shape"
+  },
+  {
+   "t": 403.23,
+   "who": "Nora",
+   "text": "Exactly that. You'll meet transactions. A group of changes that happen all together, or not at all. Moving money is the classic. Take it from one account, add it to another. You never want just half.",
+   "section": "shape"
+  },
+  {
+   "t": 416.72,
+   "who": "Sam",
+   "text": "Half a bank transfer sounds terrible.",
+   "section": "shape"
+  },
+  {
+   "t": 419.23,
+   "who": "Nora",
+   "text": "Terrible. So the words there are transaction, commit, rollback, and locks, which make people take turns.",
+   "section": "shape"
+  },
+  {
+   "t": 426.27,
+   "who": "Sam",
+   "text": "So week four saves your questions, and week five makes them fast and safe.",
+   "section": "shape"
+  },
+  {
+   "t": 432.39,
+   "who": "Sam",
+   "text": "Last week of lectures. Week six.",
+   "section": "scale"
+  },
+  {
+   "t": 434.46,
+   "who": "Nora",
+   "text": "Scaling. Up to then, your database is SQLite. One single file, living right inside the app that uses it. In week six you meet database servers like MySQL and PostgreSQL, where lots of people connect to the same data.",
+   "section": "scale"
+  },
+  {
+   "t": 448.41,
+   "who": "Sam",
+   "text": "So from a notebook in my backpack to a library everyone visits.",
+   "section": "scale"
+  },
+  {
+   "t": 452.48,
+   "who": "Nora",
+   "text": "That's the picture. And when one server isn't enough, you get replication, which means keeping copies on several servers. And sharding, which means splitting the data across them.",
+   "section": "scale"
+  },
+  {
+   "t": 464.04,
+   "who": "Sam",
+   "text": "Copy it or split it.",
+   "section": "scale"
+  },
+  {
+   "t": 465.33,
+   "who": "Nora",
+   "text": "Often both. Then safety. Who's allowed to see what, and how the programs that talk to a database keep attackers out. There's a famous comic about a boy whose name deletes a table.",
+   "section": "scale"
+  },
+  {
+   "t": 476.89,
+   "who": "Sam",
+   "text": "I need to hear that one.",
+   "section": "scale"
+  },
+  {
+   "t": 478.44,
+   "who": "Nora",
+   "text": "Episode seven. Promise. And after that, the final project.",
+   "section": "scale"
+  },
+  {
+   "t": 482.19,
+   "who": "Sam",
+   "text": "Our own database.",
+   "section": "scale"
+  },
+  {
+   "t": 483.28,
+   "who": "Nora",
+   "text": "Your own idea. Something you care about, built properly. You hand in a design document that explains your thinking, the file that builds your tables, and the queries you'd run on it. Plus a short video.",
+   "section": "scale"
+  },
+  {
+   "t": 496.33,
+   "who": "Sam",
+   "text": "So the whole course ends with me building my own thing.",
+   "section": "scale"
+  },
+  {
+   "t": 499.88,
+   "who": "Nora",
+   "text": "That's the end of the line on this map. Your own database.",
+   "section": "scale"
+  },
+  {
+   "t": 508.16,
+   "who": "Nora",
+   "text": "Okay. Time for you to do some thinking.",
+   "section": "think"
+  },
+  {
+   "t": 511.05,
+   "who": "Sam",
+   "text": "Already?",
+   "section": "think"
+  },
+  {
+   "t": 511.64,
+   "who": "Nora",
+   "text": "Already. Imagine a database of your own life. The books you've read. Your runs. Your recipes. Your friends' birthdays. Pick one.",
+   "section": "think"
+  },
+  {
+   "t": 521.11,
+   "who": "Sam",
+   "text": "Recipes. Mine is definitely recipes.",
+   "section": "think"
+  },
+  {
+   "t": 523.77,
+   "who": "Nora",
+   "text": "Good. Now ride along the map. Week zero is asking. Week one is connecting. Week two is designing. Week three is writing. Week four is saving questions as views. Week five is speed and safety. Week six is scaling up.",
+   "section": "think"
+  },
+  {
+   "t": 539.68,
+   "who": "Sam",
+   "text": "The whole line.",
+   "section": "think"
+  },
+  {
+   "t": 540.79,
+   "who": "Nora",
+   "text": "The whole line. Which of those stops would your database actually need? And is there one you could skip, at least for now?",
+   "section": "think"
+  },
+  {
+   "t": 549.82,
+   "who": "Sam",
+   "text": "Hmm. Give me a second.",
+   "section": "think"
+  },
+  {
+   "t": 551.45,
+   "who": "Nora",
+   "text": "Take a few seconds.",
+   "section": "think"
+  },
+  {
+   "t": 558.38,
+   "who": "Nora",
+   "text": "Here's how I'd see it. You need the first stops straight away. You'll ask it questions, so week zero. Recipes have ingredients, and one ingredient shows up in many recipes. That's connecting tables, week one.",
+   "section": "answer"
+  },
+  {
+   "t": 571.64,
+   "who": "Sam",
+   "text": "Many to many. I heard that one earlier.",
+   "section": "answer"
+  },
+  {
+   "t": 574.13,
+   "who": "Nora",
+   "text": "You did. Then you design the tables yourself, week two. You add a recipe every time you try a new one, week three. And a saved question like what can I cook in twenty minutes is a view, week four.",
+   "section": "answer"
+  },
+  {
+   "t": 586.63,
+   "who": "Sam",
+   "text": "And weeks five and six?",
+   "section": "answer"
+  },
+  {
+   "t": 588.09,
+   "who": "Nora",
+   "text": "Honestly, with a few hundred recipes, you'd hardly notice the speed. And scaling matters when lots of people share one database. So those could wait.",
+   "section": "answer"
+  },
+  {
+   "t": 597.59,
+   "who": "Sam",
+   "text": "Until I turn it into an app and everyone signs up.",
+   "section": "answer"
+  },
+  {
+   "t": 600.78,
+   "who": "Nora",
+   "text": "Exactly. That's when the later stops earn their place. Every week stands on the one before it. And the final project is where you ride the whole line yourself.",
+   "section": "answer"
+  },
+  {
+   "t": 612.01,
+   "who": "Sam",
+   "text": "Okay. So how should I actually use this show?",
+   "section": "use"
+  },
+  {
+   "t": 615.11,
+   "who": "Nora",
+   "text": "A simple routine. Before you start a week's lessons, listen to that week's episode. Cooking, walking, on the bus. Let the words sound familiar first.",
+   "section": "use"
+  },
+  {
+   "t": 625.36,
+   "who": "Sam",
+   "text": "So when I meet foreign key in the lessons, I go, oh hey, I know you.",
+   "section": "use"
+  },
+  {
+   "t": 630.04,
+   "who": "Nora",
+   "text": "Exactly that. But the show doesn't replace the lessons. Databases are learned by doing. The hands-on lessons are where you write real queries, make mistakes, and fix them.",
+   "section": "use"
+  },
+  {
+   "t": 641.8,
+   "who": "Sam",
+   "text": "So the podcast is the map, and the lessons are the walk.",
+   "section": "use"
+  },
+  {
+   "t": 645.65,
+   "who": "Nora",
+   "text": "Lovely. Keep that one. And don't try to memorize anything today. Words like sharding will come back right when you need them.",
+   "section": "use"
+  },
+  {
+   "t": 654.25,
+   "who": "Sam",
+   "text": "And the final project?",
+   "section": "use"
+  },
+  {
+   "t": 655.76,
+   "who": "Nora",
+   "text": "That one's yours. Episode eight helps you pick an idea and plan it. But the design, the choices and the reasons are yours to make.",
+   "section": "use"
+  },
+  {
+   "t": 664.71,
+   "who": "Sam",
+   "text": "And every episode opens with a story?",
+   "section": "use"
+  },
+  {
+   "t": 667.25,
+   "who": "Nora",
+   "text": "Every one. A grid pressed into clay. A song about a man stuck on a train. A film that almost vanished. You'll see.",
+   "section": "use"
+  },
+  {
+   "t": 675.09,
+   "who": "Sam",
+   "text": "Okay now I'm curious.",
+   "section": "use"
+  },
+  {
+   "t": 676.54,
+   "who": "Nora",
+   "text": "Good. Listen first, then practise. That's the whole method.",
+   "section": "use"
+  },
+  {
+   "t": 685.13,
+   "who": "Nora",
+   "text": "Okay. Three things to remember. Want to try?",
+   "section": "recap"
+  },
+  {
+   "t": 687.98,
+   "who": "Sam",
+   "text": "One. A database organizes information so you can ask it questions. Rows are things, columns are facts.",
+   "section": "recap"
+  },
+  {
+   "t": 694.59,
+   "who": "Nora",
+   "text": "Yes. And a query is just a question.",
+   "section": "recap"
+  },
+  {
+   "t": 696.93,
+   "who": "Sam",
+   "text": "Two. The route. Ask one table. Connect tables. Design your own. Write. View. Speed up. Scale up.",
+   "section": "recap"
+  },
+  {
+   "t": 703.15,
+   "who": "Nora",
+   "text": "And then?",
+   "section": "recap"
+  },
+  {
+   "t": 703.74,
+   "who": "Sam",
+   "text": "Oh right. Then build my own. The final project.",
+   "section": "recap"
+  },
+  {
+   "t": 706.78,
+   "who": "Nora",
+   "text": "The end of the line. And it works in that order because every week stands on the one before it.",
+   "section": "recap"
+  },
+  {
+   "t": 712.94,
+   "who": "Sam",
+   "text": "Three. Listen first, then practise in the lessons. The podcast is the map, the lessons are the walk.",
+   "section": "recap"
+  },
+  {
+   "t": 719.42,
+   "who": "Nora",
+   "text": "Perfect. And you don't need to remember every word from today. You've heard them once. Next time, they'll sound like old friends.",
+   "section": "recap"
+  },
+  {
+   "t": 728.14,
+   "who": "Nora",
+   "text": "Next time, episode one. Week zero: querying. We start thousands of years ago, with a table pressed into wet clay.",
+   "section": "outro"
+  },
+  {
+   "t": 736.82,
+   "who": "Sam",
+   "text": "Wait, clay? Okay I'm in.",
+   "section": "outro"
+  },
+  {
+   "t": 738.67,
+   "who": "Nora",
+   "text": "Then we'll ask a real table its very first question. Until then, look around and spot the tables in your day. Thanks for listening to Table Talk.",
+   "section": "outro"
+  }
+ ],
+ "report": {
+  "total_s": 754.0,
+  "LUFS": -17.2,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 20.5
+ }
+}

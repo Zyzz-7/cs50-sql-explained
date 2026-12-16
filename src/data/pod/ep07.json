@@ -1,0 +1,808 @@
+{
+ "show": "Table Talk",
+ "episode": "Episode 7 · Week 6: Scaling",
+ "n": 7,
+ "week": "Week 6",
+ "title": "Scaling",
+ "blurb": "Moving to database servers, stricter types, stored procedures, replication, sharding, user access and SQL injection.",
+ "takeaways": [
+  "SQLite is embedded in your app; MySQL and PostgreSQL are servers that many users connect to, and they are strict about types.",
+  "Scale up with a bigger server or out with more servers: replication makes copies, sharding splits the data.",
+  "Synchronous replication is safe, asynchronous is fast, and a shard with no copies is a single point of failure.",
+  "Grant users only what they need, and use prepared statements so input never becomes code."
+ ],
+ "src": null,
+ "total": 0,
+ "pending": true,
+ "words": 2005,
+ "sections": [
+  {
+   "id": "cold",
+   "title": "Cold open: Everyone at once",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "intro",
+   "title": "Welcome",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "servers",
+   "title": "From a file to a server",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "types",
+   "title": "Strict types",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "procedures",
+   "title": "Stored procedures",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "scaling",
+   "title": "Up or out",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "think",
+   "title": "Think: Splitting the data",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "answer",
+   "title": "Hotspots and single points of failure",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "access",
+   "title": "Who gets in",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "injection",
+   "title": "SQL injection",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "recap",
+   "title": "Three things to remember",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "outro",
+   "title": "Next time",
+   "start": 0,
+   "dur": 0
+  }
+ ],
+ "lines": [
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "November twenty twenty-two. Tickets for Taylor Swift's Eras Tour go on presale, and millions of fans show up at the very same moment.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Oh I remember this. The website just fell over.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "It buckled. Endless queues, error messages, people stuck for hours. A few days later, the general public sale was called off entirely.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Ouch. So the site just wasn't ready for everybody at once.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's the whole problem in one sentence. Something that works fine for a thousand people can fall apart at a few million. And behind almost every website, there's a database taking the hits.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So today is about making it not fall over.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Today is about growing up. Taking a database off your laptop and getting it ready for the whole world.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And I'm Sam. Last time we made one database fast, with indexes and transactions. Now I'm guessing we make it big.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Big, shared and safe. Episode seven: scaling.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay first question. Everything so far was in SQLite. What's wrong with SQLite?",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Nothing's wrong with it. SQLite is what's called an embedded database. The whole database is one file, and it lives right inside the app that uses it.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a notebook in your own backpack.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Nice. Great for one person. But when thousands of people need the same data at once, you want a database server. A dedicated computer, often far away, that you reach over the internet.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So the notebook moves into a library, and everyone visits.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. And because that machine is dedicated to the job, it can keep lots of data in memory, in RAM, which makes queries faster. The two servers this week are MySQL and PostgreSQL.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "I've heard people just say Postgres.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's the nickname. Same thing. To talk to a server you connect to it. You give a username, a host, which is the server's address, and a port, which is like a numbered door on that machine.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And then a password.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Then a password. The first user is usually root, the administrator, who can do anything. Once you're in, you can list the databases, create one and switch into it. The lecture rebuilds Boston's subway database, the MBTA one, with cards, stations and swipes.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And the SQL itself is the same?",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Mostly. Small accents. MySQL wraps names in backticks instead of double quotes, for example. You'll pick those up in the lessons.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, same language, different dialect. And the database now lives somewhere everyone can visit.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's it. Embedded lives inside your app. A server lives on its own and serves everyone.",
+   "section": "servers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So what changes once we're in MySQL?",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Mostly types. Remember SQLite's type affinity from episode three? It quietly converts a value to fit the column.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Right. SQLite was pretty relaxed.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Very relaxed. MySQL is strict. Hand it the wrong kind of value and it refuses. It also gives you many more types. For whole numbers there are five sizes, from tiny int up to big int.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Why so many?",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Space. You don't store socks in a box made for winter boots. Across a billion rows, wasted bytes add up. You can also mark a number unsigned, meaning never negative, which roughly doubles how high it can go.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Good for IDs then.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly what the lecture does. For text there's char, a fixed width, and varchar, a variable length up to a limit you choose. Then text types for long writing, and blobs for raw binary data.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "What about the subway lines? Blue, green, orange, red.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's an enum. The column holds one value from a list you write down. There's also set, which allows several, like a movie's genres. And for money there's decimal, so a fare is exact to the cent.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Oh that's handy.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "PostgreSQL has its own spellings. Serial for an ID that counts up by itself, numeric instead of decimal, an interval type for lengths of time. And both let you change a table later, say adding a silver line.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, bigger databases want you to be precise about each column.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Precise types save space and catch mistakes.",
+   "section": "types"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Next one sounds fancy. Stored procedures?",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Less fancy than it sounds. A stored procedure is a named set of SQL statements, saved inside the database, that you run with a single call.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a saved shortcut on my phone.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Very much like that. Remember the art museum from the last two episodes? Boston's Museum of Fine Arts, and soft deletion?",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Where you don't really delete a row. You just mark it as gone.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Right. In MySQL, the lecture adds a deleted column, zero or one, and writes a procedure that shows only the artworks that aren't deleted. Mark a painting as deleted, call the procedure again, and the painting's gone from the list.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Wait. Isn't that just a view?",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Good catch. For that first example it's very close. But procedures go further. They can take inputs, called parameters, and they can do several things in a row.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like what?",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "The lecture writes one called sell. You give it an artwork's ID. It marks that artwork as deleted, and it adds a row to a transactions table saying the piece was sold.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Two steps, one call.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Two steps, one call, and nobody forgets the second step. One wrinkle though. Call sell twice on the same ID and you'd log the sale twice. Procedures can include logic, like if statements, to guard against that.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, a stored procedure is a recipe the database keeps, and you can hand it ingredients.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's lovely. Keep that one.",
+   "section": "procedures"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay now the big one. How do you actually scale?",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "First a definition. Scalability is the ability to grow or shrink a system's capacity to meet demand. And there are two directions. Vertical scaling means a bigger server. More memory, faster processors.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Buy a bigger oven.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Ha. Yes. That works until there's no bigger oven to buy. Horizontal scaling means more servers sharing the load. More ovens.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "But how do several servers share one database?",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "One way is replication, keeping copies of the database on more than one server. The common setup is single leader. One server, the leader, takes every write and passes each change to the followers. Those are read replicas, read only copies that answer questions.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So lots of people can read at once, but only the leader writes.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. There's also multi leader, where several servers accept writes, which gets complicated fast. And leaderless, which skips leaders altogether. But here's the real decision. When the leader writes something, does it wait for the followers?",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Does it?",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Depends. Synchronous replication means it waits until every copy is updated. Consistent, but slower. Asynchronous means it moves on, and the followers catch up a moment later. Faster, but someone might briefly see old data.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So a bank would wait, and a social app wouldn't.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's how the lecture frames it. Money and medical records want consistency. A like count on a photo can be a second late.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Sync is safe. Async is fast.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's the trade. Hold on to it.",
+   "section": "scaling"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "You said replication was one way. What's the other?",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Sharding. Instead of copying the whole database, you split it up. Each server, called a shard, holds one slice of the data.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a library spreading its books across branches.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Perfect. So here's a puzzle. Imagine a huge contacts app that shards users by the first letter of their last name. A through F on one server, G through L on the next. Two things could go badly wrong. Can you spot them?",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Hmm. Okay give me a second.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Take a few seconds.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "First, the slices aren't even. Plenty of last names start with M. Hardly any start with X. So one server gets slammed while another sits idle. That overloaded server is called a hotspot.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "I got that one. Poor M server.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Poor M server. The second problem is sneakier. What happens if one shard goes down?",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Then everyone from G to L just disappears?",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Right. Without copies, each shard is a single point of failure. One machine breaks and the database is incomplete, maybe unusable. That's why big systems shard and replicate. Split the data, then keep copies of every piece.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, split it evenly, and never keep just one copy.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Split evenly, copy everything. That's scaling out.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So now the database sits on a server that lots of people can reach. That sounds a little scary.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "It should. Which brings us to access control. Remember root, the administrator who can do anything? You don't hand everyone the root password.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like not giving every hotel guest the master key.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. Instead you create users, each with a name and password, and then you grant them privileges. Just the rooms they need. The lecture uses a rideshare database. Its rides table has riders' names, which is personal information.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Which an analyst probably shouldn't see.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Right. So there's a view that leaves the names out. Remember views from episode five? The administrator grants a new user permission to select from that view. Only that.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So they can read the view but not the real table.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "If they try the rides table, they get turned away. Many people share one database, and the private data stays private.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So grant is the magic word.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Grant, and grant as little as you can. That's the habit to build.",
+   "section": "access"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And the last danger?",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "SQL injection. There's a famous web comic, xkcd, where a school calls a mom about her son. His name ends with a little piece of SQL that deletes the students table.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Wait. His name deletes the table?",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "The school's software pasted his name straight into a query. So the database read the end of his name as a command. His mom calls him Little Bobby Tables.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "That's evil. And kind of brilliant.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's injection. Someone types SQL into a box meant for plain input, and changes what your query does. The lecture's example is a login. The query checks a username and a password. An attacker types a password that ends in or one equals one.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And one always equals one.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "So the check is always true, and they're in. Another version tacks a union onto a bank query and pulls out every account.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So how do you stop it?",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Prepared statements. You write the query first, with a question mark as a placeholder where the input goes. The database prepares that query on its own. Then the input drops into the slot as plain data, never as code.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a paper form. Whatever you write in the box stays in the box.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Lovely. And the same rule holds when you use a database from code, say from Python. Don't build a query by pasting strings together. Use placeholders.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, never let input become code.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Never let input become code. Placeholders every time.",
+   "section": "injection"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "So. Three things to remember. Sam, go for it.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "One. SQLite lives inside your app, but MySQL and PostgreSQL are servers that lots of people connect to. And they're strict about types.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Yes. Precise types save space and catch mistakes.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Two. To scale, you go up with a bigger server, or out with more servers. Replication makes copies. Sharding splits the data.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "And the trade-off?",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Sync is safe, async is fast. And you shard and replicate, so no shard is a single point of failure.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Perfect. Three?",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Security. Give users only the privileges they need, and use prepared statements.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Because?",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Because input should never become code.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "You've got all three. And stored procedures, those recipes the database keeps for you, are a nice bonus fourth.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's the last week of lectures. Next time is something different. The final project.",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Where we build our own database from scratch?",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Your own idea, your own design. We'll talk about picking something worth building, and pulling together everything from the whole season.",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "I already have three ideas. All of them involve pizza.",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Bring them. Thanks for listening to Table Talk.",
+   "section": "outro"
+  }
+ ]
+}

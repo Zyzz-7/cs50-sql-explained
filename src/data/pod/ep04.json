@@ -1,0 +1,796 @@
+{
+ "show": "Table Talk",
+ "episode": "Episode 4 · Week 3: Writing",
+ "n": 4,
+ "week": "Week 3",
+ "title": "Writing",
+ "blurb": "Adding, importing, deleting and updating rows, plus triggers and soft deletion, in a museum's database.",
+ "takeaways": [
+  "Insert into adds rows, one at a time, in batches or from a CSV file, and your constraints decide what gets in.",
+  "Delete and update need a where, or they touch every row.",
+  "Foreign keys protect links between tables, and on delete says what happens when the thing they point to goes away.",
+  "Triggers run automatically when data changes, and a soft delete flags a row as gone instead of removing it."
+ ],
+ "src": null,
+ "total": 0,
+ "pending": true,
+ "words": 2050,
+ "sections": [
+  {
+   "id": "cold",
+   "title": "Cold open: the film that almost vanished",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "intro",
+   "title": "Welcome",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "insert",
+   "title": "Inserting a row",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "import",
+   "title": "Many rows and CSV files",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "delete",
+   "title": "Deleting rows",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "cascade",
+   "title": "When rows depend on each other",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "update",
+   "title": "Fixing mistakes with update",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "triggers",
+   "title": "Triggers: automatic reactions",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "think",
+   "title": "Think: deleting without deleting",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "answer",
+   "title": "Soft deletion",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "recap",
+   "title": "Three things to remember",
+   "start": 0,
+   "dur": 0
+  },
+  {
+   "id": "outro",
+   "title": "Next time",
+   "start": 0,
+   "dur": 0
+  }
+ ],
+ "lines": [
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "In nineteen ninety eight, the animators at Pixar were deep into making Toy Story 2. And one day, someone noticed things on screen starting to disappear.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Disappear? Like a glitch?",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Worse. A delete command had been run on the film's files. Woody's hat went first. Then whole characters. Then whole scenes. Most of the movie was gone.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay that's terrifying. They had backups though. Right?",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "The backups turned out not to be working. What saved them was luck. A technical director had been working from home after having a baby, and she had a copy of the film on her computer.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So the whole movie was rescued from someone's home computer.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Pretty much. They drove it back to the studio very, very carefully. Today is about changing data. Adding it, fixing it, deleting it. And making deleting a little less scary.",
+   "section": "cold"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And I'm Sam. Last time we designed our own empty tables. So I'm guessing today we finally put something in them.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly right. Episode four: writing. Adding, deleting and changing the rows inside a database.",
+   "section": "intro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay so where do we start?",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "In a museum. The Museum of Fine Arts in Boston has a huge collection of paintings and objects. Imagine they keep a table called collections. Each row is one artwork.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Rows are things, columns are facts. I remember.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Good. The columns here are an ID, the title, an accession number, that's the museum's own unique code for each piece, and the date they acquired it.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And say the museum just got a new painting. How does it get into the table?",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "With insert into. You name the table, you list the columns you're filling, and then you give the values in that same order. Title lines up with title. Date lines up with date.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a paper form. The boxes and the answers match up.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Nice. And here's a gift. You can leave the ID out completely. SQLite, the database in this course, fills it in for you. It finds the highest ID in the table and adds one.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So if I delete row one, does the next painting get number one back?",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "No. Highest plus one. Gaps stay gaps.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Fair. What if I type something silly, like a painting with no title?",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Then the constraints from last episode kick in. The title column says not null, so the database refuses. The accession number says unique, so a duplicate code gets refused too. You get an error, and nothing is added.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So the rules we wrote when we designed the table are guardrails.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. Insert adds a row, and your constraints decide whether it's allowed in.",
+   "section": "insert"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay but a museum has thousands of pieces. Nobody's typing those one by one.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Right. Two ways to go bigger. First, a single insert can carry several rows at once. It's quicker to write, and faster for the database too.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "What if one of those rows breaks a rule?",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Then none of them go in. All or nothing. That's actually reassuring. You never end up with half a batch.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And the second way?",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Importing a file. Lots of data lives in CSV files. That stands for comma separated values. It's basically a spreadsheet saved as plain text. One row per line, commas between the values, and usually a first line with the column names.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Oh I know those. My bank lets me download my statements like that.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Very common. SQLite has a command to import a CSV straight into a table. You tell it the file is CSV, and you tell it to skip that first header line, so the column names don't turn into a fake painting.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Ha. A lovely painting called title.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Here's a wrinkle though. What if the file has no ID column? The trick is a temporary table. Import the file into a scratch table first.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "A scratch table?",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "A throwaway one. Then insert into the real table by selecting the columns you want from the scratch one. SQLite adds the IDs as it goes. Then you drop the scratch table.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically, unpack the boxes in the hallway, then put things on the right shelves.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's it. One catch. An empty cell in a CSV arrives as empty text, not as null. So check what came in, and tidy up if you need to.",
+   "section": "import"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay. Deleting. Is it as simple as it sounds?",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Dangerously simple. Delete from, then the table name. That's a complete command. And it removes every row in the table.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Every row? Just like that?",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Just like that. No trash can. No are you sure.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay I'm starting to see the Toy Story problem.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "So you almost always add a where. The same where you used to ask questions back in episode one. Delete from collections where the title is Spring outing. Now only that one painting goes.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And I could remove everything with no acquired date by saying where acquired is null.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. Or every painting acquired before nineteen oh nine. Any condition you can write for a select, you can write for a delete.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So a good habit would be to run the select first, see which rows come back, and only then swap in delete.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's a great habit. Look before you delete. Then select again afterwards to make sure the right rows are gone.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Measure twice, cut once.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. Here's the sentence to keep from today. Delete and update need a where, or they touch every row.",
+   "section": "delete"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Is there anything that can stop me from deleting?",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Yes. Foreign keys. Remember from episode two? A foreign key is a column that points to the primary key of another table.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "The ID that links two tables together.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Right. Now picture the museum adding artists. A painting can have several artists, and an artist can make many paintings. So there's a third table called created. Each row says this artist made that painting, using their two IDs.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "A table of links.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Now try deleting the row for one artist, listed as unidentified artist. The database says no. Foreign key constraint failed.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Because rows in created still point to that artist.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. You'd leave arrows pointing at nothing. So you have two choices. One, delete the links in created first, then the artist. Two, decide ahead of time, when you design the table, what should happen. That's called on delete.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And what can happen?",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Restrict means refuse, like we just saw. Set null keeps the link rows but blanks out the artist. Set default puts in a default value instead. And cascade deletes the artist and then every link row that pointed to them.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Cascade like a waterfall. One delete flows downhill.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Nice. And note the paintings stay. Only the links go.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So foreign keys protect the links, and on delete says what to do when the thing they point to disappears.",
+   "section": "cascade"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "What about when the data's just wrong? Not gone. Just wrong.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's update. Say the museum learns that a painting called Farmers working at dawn, listed under unidentified artist, was actually painted by Li Yin.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So we fix the link.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Three parts. Update, then the table, here created. Set, then the column and its new value, here Li Yin's ID. And where, meaning which rows to change, here the row for that painting.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "But I don't know Li Yin's ID off by heart.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Neither do I. So you use subqueries, little questions inside the big one, from episode two. Find the ID of the artist named Li Yin. Find the ID of the painting with that title. The update plugs both in.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Nested questions again. They keep coming back.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "They do. And the same warning as before. Delete and update need a where, or they touch every row.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So without it, every painting in the museum is suddenly by Li Yin.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Which would be a very impressive career.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So update, set, where. Change this column, to this value, in these rows.",
+   "section": "update"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay this next one has a dramatic name. Triggers.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "It's less dramatic than it sounds. A trigger is a bit of SQL that runs by itself whenever another statement happens. An insert, an update or a delete.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Like a motion sensor light. Someone walks by and the light comes on.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Great analogy. Back to the museum. Say they want a transactions table, a log of every artwork bought or sold. You could write to it by hand each time. But people forget.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "I would definitely forget.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "So you write a trigger called sell. It says, before any row is deleted from collections, insert a row into transactions with that title and the word sold.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "How does it know the title of the row that's being deleted?",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "There's a special word for it. Old. Old means the row that's on its way out. So old dot title is that painting's title.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "And when they buy something?",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "A second trigger, called buy. After a row is inserted into collections, log it as bought. And for the brand new row, the special word is new.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Old for the row leaving, new for the row arriving. Got it.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "And a trigger can do more than one thing. Between its begin and its end, you can put several statements.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So basically the database keeps its own diary without me lifting a finger.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's it. A trigger runs automatically, before or after an insert, update or delete.",
+   "section": "triggers"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Let's go back to where we started. Pixar nearly lost a film to one delete. And a museum that sells a painting might still want to remember it once owned it.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So deleting forever is sometimes the wrong move.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Often. So here's your puzzle. You have the collections table. You want a way to delete a painting that you could undo later. Using only what we covered today, and maybe one new column, how would you do it?",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Hmm. Delete it without really deleting it. Like a magic trick.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "A small one. You already know every piece you need.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay. Give me a moment.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Take a few seconds.",
+   "section": "think"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Here's one good answer. Add a column called deleted. It starts at zero for every painting. To delete one, you don't delete it. You update that column to one.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Oh. So the row is still there. It just wears a little tag that says gone.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. That's called a soft deletion. Then whenever you query, you ask only for rows where deleted isn't one.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "It's like the recently deleted album on my phone.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Very much the same idea. You can bring things back, and you keep a full history of what you once had.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "So why would anyone ever really delete?",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Two reasons. The table keeps growing forever. And sometimes the law says the data must truly go. In Europe, the data protection law called GDPR gives people a right to have their personal data erased. A tag saying gone isn't erased.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Right. If I ask an app to forget me, I don't want to be just hidden.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Exactly. So soft delete is a great tool, just not for everything.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Soft delete marks a row as gone instead of removing it, so you can undo it. But real privacy needs real deletion.",
+   "section": "answer"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Okay. Three things to remember. Let me try.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Go for it.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "One. Insert into adds rows. One at a time, in batches, or from a CSV file. And SQLite fills in the IDs.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Yes. And your constraints decide whether each row is allowed in.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Two. Delete and update need a where, or they touch every row.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "That's the big one. And foreign keys guard the links between tables, with on delete choices like restrict and cascade.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Three. Triggers run by themselves when data changes. And a soft delete flags a row instead of removing it.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Nicely done. And one habit to go with them. Before you delete or update, run a select with the same where, and look.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Look before you leap. Or look before you delete.",
+   "section": "recap"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "Next time, episode five: viewing. Instead of changing the data, we'll find new ways to look at it, including saved queries called views, a bit like windows onto your tables.",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Sam",
+   "text": "Windows onto tables. I'm picturing furniture.",
+   "section": "outro"
+  },
+  {
+   "t": 0,
+   "who": "Nora",
+   "text": "You'll see. Until then, check your where clauses. Thanks for listening to Table Talk.",
+   "section": "outro"
+  }
+ ]
+}

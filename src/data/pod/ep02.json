@@ -1,0 +1,854 @@
+{
+ "show": "Table Talk",
+ "episode": "Episode 2 · Week 1: Relating",
+ "n": 2,
+ "week": "Week 1",
+ "title": "Relating",
+ "blurb": "How tables link through keys, and how subqueries, joins, sets and groups ask questions across them.",
+ "takeaways": [
+  "Separate tables for separate things, and a link between them.",
+  "A primary key is unique for every row; a foreign key is another table's primary key, pointing back at it.",
+  "Subqueries, joins and set operators like union, intersect and except let you ask questions across tables.",
+  "Group by makes piles of rows; where filters rows, having filters groups."
+ ],
+ "src": "/media/pod/ep02.mp3",
+ "total": 794.89,
+ "sections": [
+  {
+   "id": "cold",
+   "title": "Cold open: a paper with a dull title",
+   "start": 0.0,
+   "dur": 42.62
+  },
+  {
+   "id": "intro",
+   "title": "Welcome",
+   "start": 48.453,
+   "dur": 19.48
+  },
+  {
+   "id": "tables",
+   "title": "Why more than one table",
+   "start": 68.283,
+   "dur": 87.4
+  },
+  {
+   "id": "diagrams",
+   "title": "Drawing the links",
+   "start": 160.216,
+   "dur": 78.24
+  },
+  {
+   "id": "keys",
+   "title": "Primary and foreign keys",
+   "start": 239.556,
+   "dur": 89.12
+  },
+  {
+   "id": "subqueries",
+   "title": "Questions inside questions",
+   "start": 333.209,
+   "dur": 89.01
+  },
+  {
+   "id": "joins",
+   "title": "Joining tables",
+   "start": 423.319,
+   "dur": 95.0
+  },
+  {
+   "id": "think",
+   "title": "Sets: a puzzle",
+   "start": 522.852,
+   "dur": 62.23
+  },
+  {
+   "id": "answer",
+   "title": "Sets: the answer",
+   "start": 590.615,
+   "dur": 51.65
+  },
+  {
+   "id": "groups",
+   "title": "Groups",
+   "start": 643.365,
+   "dur": 76.44
+  },
+  {
+   "id": "recap",
+   "title": "Three things to remember",
+   "start": 724.338,
+   "dur": 47.78
+  },
+  {
+   "id": "outro",
+   "title": "Next time",
+   "start": 772.468,
+   "dur": 18.28
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.0,
+   "who": "Nora",
+   "text": "In nineteen seventy, a mathematician at IBM named Edgar Codd published a paper with a very dull title.",
+   "section": "cold"
+  },
+  {
+   "t": 6.46,
+   "who": "Sam",
+   "text": "How dull are we talking?",
+   "section": "cold"
+  },
+  {
+   "t": 7.98,
+   "who": "Nora",
+   "text": "A Relational Model of Data for Large Shared Data Banks.",
+   "section": "cold"
+  },
+  {
+   "t": 11.46,
+   "who": "Sam",
+   "text": "Okay that's pretty dull.",
+   "section": "cold"
+  },
+  {
+   "t": 12.98,
+   "who": "Nora",
+   "text": "And it quietly changed everything. Back then, data was often stored like a maze. To find something, a programmer had to know the exact path through it.",
+   "section": "cold"
+  },
+  {
+   "t": 22.54,
+   "who": "Sam",
+   "text": "That sounds exhausting.",
+   "section": "cold"
+  },
+  {
+   "t": 24.0,
+   "who": "Nora",
+   "text": "Codd said no. Keep data in simple tables. Let the tables point to each other. And let people just ask for what they want.",
+   "section": "cold"
+  },
+  {
+   "t": 31.66,
+   "who": "Sam",
+   "text": "Tables pointing to each other. I have a feeling that's today.",
+   "section": "cold"
+  },
+  {
+   "t": 35.53,
+   "who": "Nora",
+   "text": "It's exactly today. Your bank, your favourite online shop, so many apps on your phone, they still work this way.",
+   "section": "cold"
+  },
+  {
+   "t": 48.45,
+   "who": "Nora",
+   "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
+   "section": "intro"
+  },
+  {
+   "t": 53.69,
+   "who": "Sam",
+   "text": "And I'm Sam. Last time we learned to ask one table a question. I'm guessing one table isn't enough.",
+   "section": "intro"
+  },
+  {
+   "t": 60.88,
+   "who": "Nora",
+   "text": "Not even close. Episode two: relating. How tables connect, and how you ask questions across them.",
+   "section": "intro"
+  },
+  {
+   "t": 68.28,
+   "who": "Sam",
+   "text": "Okay so why would I ever want more than one table?",
+   "section": "tables"
+  },
+  {
+   "t": 71.52,
+   "who": "Nora",
+   "text": "Let's use the course's example. It's a database of books longlisted for the International Booker Prize. That's a big prize for fiction translated into English.",
+   "section": "tables"
+  },
+  {
+   "t": 81.83,
+   "who": "Sam",
+   "text": "Fancy.",
+   "section": "tables"
+  },
+  {
+   "t": 82.22,
+   "who": "Nora",
+   "text": "Very. Now, books have authors. Imagine two lists side by side. Author names on the left, book titles on the right.",
+   "section": "tables"
+  },
+  {
+   "t": 89.61,
+   "who": "Sam",
+   "text": "And the author next to each book wrote it.",
+   "section": "tables"
+  },
+  {
+   "t": 92.34,
+   "who": "Nora",
+   "text": "Hopefully. The course calls that the honor system. You just trust that the rows line up. One sorting mistake and every author gets the wrong book.",
+   "section": "tables"
+  },
+  {
+   "t": 101.8,
+   "who": "Sam",
+   "text": "Okay then put it all in one big table. Author and title on the same row.",
+   "section": "tables"
+  },
+  {
+   "t": 106.47,
+   "who": "Nora",
+   "text": "Better. But what if one author wrote three books? You type her name three times. Her country three times.",
+   "section": "tables"
+  },
+  {
+   "t": 113.28,
+   "who": "Sam",
+   "text": "And one day I fix a typo in one of them and not the others.",
+   "section": "tables"
+  },
+  {
+   "t": 117.11,
+   "who": "Nora",
+   "text": "Exactly. That repetition is called redundancy, and it's where mistakes breed. So instead, authors go in one table, books in another, and we record how they're related. A database built like that is a relational database.",
+   "section": "tables"
+  },
+  {
+   "t": 131.37,
+   "who": "Sam",
+   "text": "So what kinds of related are there?",
+   "section": "tables"
+  },
+  {
+   "t": 133.64,
+   "who": "Nora",
+   "text": "Three. One to one: each author writes one book, and each book has one author. One to many: one author writes many books. And many to many: an author can write many books, and a book can have many authors.",
+   "section": "tables"
+  },
+  {
+   "t": 146.87,
+   "who": "Sam",
+   "text": "Like a book written by two people.",
+   "section": "tables"
+  },
+  {
+   "t": 149.07,
+   "who": "Nora",
+   "text": "Right. So here's the sentence for today. Separate tables for separate things, and a link between them.",
+   "section": "tables"
+  },
+  {
+   "t": 160.22,
+   "who": "Sam",
+   "text": "Okay but how do I keep all those links straight in my head?",
+   "section": "diagrams"
+  },
+  {
+   "t": 164.44,
+   "who": "Nora",
+   "text": "You draw them. The course uses an entity relationship diagram. People just say E R diagram.",
+   "section": "diagrams"
+  },
+  {
+   "t": 170.95,
+   "who": "Sam",
+   "text": "And entity means?",
+   "section": "diagrams"
+  },
+  {
+   "t": 172.17,
+   "who": "Nora",
+   "text": "A thing. Each table gets a box. Author, book, publisher, translator, rating. You draw lines between the boxes, and you write a verb on each line. Author wrote book. Publisher published book.",
+   "section": "diagrams"
+  },
+  {
+   "t": 185.77,
+   "who": "Sam",
+   "text": "Like a family tree but for data.",
+   "section": "diagrams"
+  },
+  {
+   "t": 188.06,
+   "who": "Nora",
+   "text": "Kind of. The clever bit is at the ends of each line. It's a shorthand called crow's foot notation. A small circle means zero. A straight bar across the line means one. And three little lines fanning out, like a bird's foot, means many.",
+   "section": "diagrams"
+  },
+  {
+   "t": 204.88,
+   "who": "Sam",
+   "text": "Ha. So you can read a line like a sentence.",
+   "section": "diagrams"
+  },
+  {
+   "t": 207.96,
+   "who": "Nora",
+   "text": "Exactly. A book has zero or many ratings. A publisher publishes one or more books. A book might have no translator at all, or several.",
+   "section": "diagrams"
+  },
+  {
+   "t": 217.55,
+   "who": "Sam",
+   "text": "Wait. Who decides all that?",
+   "section": "diagrams"
+  },
+  {
+   "t": 219.49,
+   "who": "Nora",
+   "text": "You do. The designer. The diagram doesn't discover the rules, it communicates them. You'll practise reading these in the lessons.",
+   "section": "diagrams"
+  },
+  {
+   "t": 228.72,
+   "who": "Sam",
+   "text": "So the diagram is the map, before anyone builds the roads.",
+   "section": "diagrams"
+  },
+  {
+   "t": 232.87,
+   "who": "Nora",
+   "text": "Nicely put. An E R diagram is a picture of what relates to what, and how many.",
+   "section": "diagrams"
+  },
+  {
+   "t": 239.56,
+   "who": "Sam",
+   "text": "Right. So the diagram says author wrote book. How does the database actually know which author?",
+   "section": "keys"
+  },
+  {
+   "t": 245.83,
+   "who": "Nora",
+   "text": "With keys. Two kinds. First, a primary key. That's the one column that's unique for every row. Like the number on a library card. Two people can share a name, never a card number.",
+   "section": "keys"
+  },
+  {
+   "t": 257.64,
+   "who": "Sam",
+   "text": "So books could use the ISBN. The number by the barcode.",
+   "section": "keys"
+  },
+  {
+   "t": 261.27,
+   "who": "Nora",
+   "text": "They could, and the course starts there. But an ISBN is long, thirteen digits plus dashes. It's simpler to give every row a plain number. Book one, book two, book three. Same for authors and publishers.",
+   "section": "keys"
+  },
+  {
+   "t": 274.61,
+   "who": "Sam",
+   "text": "Okay. And the second kind?",
+   "section": "keys"
+  },
+  {
+   "t": 276.33,
+   "who": "Nora",
+   "text": "A foreign key. That's a primary key from one table, written into another table to point back at it. The ratings table, for example, has a column holding the book's id.",
+   "section": "keys"
+  },
+  {
+   "t": 287.35,
+   "who": "Sam",
+   "text": "So every rating says which book it's about.",
+   "section": "keys"
+  },
+  {
+   "t": 290.19,
+   "who": "Nora",
+   "text": "Yes. And lots of ratings can point to the same book. That's your one to many. A primary key must be unique. A foreign key can repeat as often as it likes.",
+   "section": "keys"
+  },
+  {
+   "t": 300.36,
+   "who": "Sam",
+   "text": "And many to many? Where does that even go?",
+   "section": "keys"
+  },
+  {
+   "t": 303.13,
+   "who": "Nora",
+   "text": "In a table of its own. In the course it's called authored. Each row holds just two things: a book id and an author id. One row per pairing. That's called a junction table.",
+   "section": "keys"
+  },
+  {
+   "t": 314.42,
+   "who": "Sam",
+   "text": "Like a sign-up sheet for school clubs. Student number, club number, one line each.",
+   "section": "keys"
+  },
+  {
+   "t": 319.83,
+   "who": "Nora",
+   "text": "That's it. It takes a bit more space, but nothing gets typed twice.",
+   "section": "keys"
+  },
+  {
+   "t": 324.25,
+   "who": "Sam",
+   "text": "Primary keys say who you are. Foreign keys say who you belong with.",
+   "section": "keys"
+  },
+  {
+   "t": 333.21,
+   "who": "Sam",
+   "text": "So now everything's split up. How do I ask a question that crosses tables?",
+   "section": "subqueries"
+  },
+  {
+   "t": 338.26,
+   "who": "Nora",
+   "text": "One way is a subquery. That's a query tucked inside another query. Here's a course example. Which books did Fitzcarraldo Editions publish?",
+   "section": "subqueries"
+  },
+  {
+   "t": 347.68,
+   "who": "Sam",
+   "text": "Hmm. The publisher's name lives in the publishers table. But the books table only has a publisher id.",
+   "section": "subqueries"
+  },
+  {
+   "t": 354.57,
+   "who": "Nora",
+   "text": "Right. So you ask two questions, one inside the other. The inner one: what's Fitzcarraldo's id? The outer one: give me the titles of books with that publisher id.",
+   "section": "subqueries"
+  },
+  {
+   "t": 365.63,
+   "who": "Sam",
+   "text": "And the inner one runs first.",
+   "section": "subqueries"
+  },
+  {
+   "t": 367.61,
+   "who": "Nora",
+   "text": "Always. The innermost question runs first, and its answer feeds the one around it. Like asking a friend for a phone number so you can call someone else.",
+   "section": "subqueries"
+  },
+  {
+   "t": 377.99,
+   "who": "Sam",
+   "text": "Can I nest more than two?",
+   "section": "subqueries"
+  },
+  {
+   "t": 379.69,
+   "who": "Nora",
+   "text": "You can. To find who wrote the book Flights, you go three deep. Find the book's id. Use it in the authored table to find the author's id. Then look up the author's name.",
+   "section": "subqueries"
+  },
+  {
+   "t": 391.23,
+   "who": "Sam",
+   "text": "Like nesting dolls.",
+   "section": "subqueries"
+  },
+  {
+   "t": 392.53,
+   "who": "Nora",
+   "text": "Pretty much. Now a twist. What if the inner question gives back more than one answer? Say you want every book by Fernanda Melchor. She has more than one book in there.",
+   "section": "subqueries"
+  },
+  {
+   "t": 403.93,
+   "who": "Sam",
+   "text": "And equals only works for one thing.",
+   "section": "subqueries"
+  },
+  {
+   "t": 406.38,
+   "who": "Nora",
+   "text": "Right. So you use the word in. Where the id is in this list. In checks whether a value appears anywhere in a set of values.",
+   "section": "subqueries"
+  },
+  {
+   "t": 414.78,
+   "who": "Sam",
+   "text": "So equals is one match. In is any of these.",
+   "section": "subqueries"
+  },
+  {
+   "t": 417.71,
+   "who": "Nora",
+   "text": "That's it. A subquery is a question that answers another question.",
+   "section": "subqueries"
+  },
+  {
+   "t": 423.32,
+   "who": "Sam",
+   "text": "Subqueries are neat. But can't I just glue the tables together?",
+   "section": "joins"
+  },
+  {
+   "t": 427.68,
+   "who": "Nora",
+   "text": "You can. That's called a join. For this, the course switches to a small database about sea lions. One table has each sea lion's name. Another records their migrations, how far they travelled. Both share an id column.",
+   "section": "joins"
+  },
+  {
+   "t": 442.65,
+   "who": "Sam",
+   "text": "Sea lions. Okay I'm in.",
+   "section": "joins"
+  },
+  {
+   "t": 444.25,
+   "who": "Nora",
+   "text": "A join lines up rows from the two tables where the ids match, so you see the name and the distance on one row.",
+   "section": "joins"
+  },
+  {
+   "t": 451.87,
+   "who": "Sam",
+   "text": "So the id is the thread that ties the two rows together.",
+   "section": "joins"
+  },
+  {
+   "t": 455.75,
+   "who": "Nora",
+   "text": "Exactly. The plain version is called an inner join. And here's the catch. A sea lion that's only in one table just disappears from the result.",
+   "section": "joins"
+  },
+  {
+   "t": 465.59,
+   "who": "Sam",
+   "text": "Disappears? That seems harsh.",
+   "section": "joins"
+  },
+  {
+   "t": 467.6,
+   "who": "Nora",
+   "text": "It's strict. Inner means only the matches. To keep the leftovers, you use an outer join. A left join keeps every row from the first table you named. A right join keeps every row from the second. A full join keeps everything from both.",
+   "section": "joins"
+  },
+  {
+   "t": 483.81,
+   "who": "Sam",
+   "text": "And where there's no match?",
+   "section": "joins"
+  },
+  {
+   "t": 485.68,
+   "who": "Nora",
+   "text": "It's left empty. Null. Remember null from last time? The value that means nothing's there.",
+   "section": "joins"
+  },
+  {
+   "t": 491.92,
+   "who": "Sam",
+   "text": "Ha. Null's back.",
+   "section": "joins"
+  },
+  {
+   "t": 493.03,
+   "who": "Nora",
+   "text": "There's also a natural join. If the shared column has the same name in both tables, the database matches on it without you spelling it out.",
+   "section": "joins"
+  },
+  {
+   "t": 502.66,
+   "who": "Sam",
+   "text": "Does the joined table stick around afterwards?",
+   "section": "joins"
+  },
+  {
+   "t": 505.85,
+   "who": "Nora",
+   "text": "No. It only exists while your query runs.",
+   "section": "joins"
+  },
+  {
+   "t": 508.69,
+   "who": "Sam",
+   "text": "So basically a join is a temporary table made of two tables zipped together.",
+   "section": "joins"
+  },
+  {
+   "t": 513.95,
+   "who": "Nora",
+   "text": "Nicely put. And remember, an inner join keeps only the matches.",
+   "section": "joins"
+  },
+  {
+   "t": 522.85,
+   "who": "Sam",
+   "text": "Okay. What's next?",
+   "section": "think"
+  },
+  {
+   "t": 524.09,
+   "who": "Nora",
+   "text": "Sets. Every time you run a query, what comes back is called a result set. And sets can be combined.",
+   "section": "think"
+  },
+  {
+   "t": 530.87,
+   "who": "Sam",
+   "text": "Like those circle diagrams from school. Two overlapping circles.",
+   "section": "think"
+  },
+  {
+   "t": 535.26,
+   "who": "Nora",
+   "text": "Venn diagrams, exactly. Back to the books. Picture one circle of every author, and one circle of every translator. A few people are in both. They write books and they translate them.",
+   "section": "think"
+  },
+  {
+   "t": 547.73,
+   "who": "Sam",
+   "text": "Overachievers.",
+   "section": "think"
+  },
+  {
+   "t": 548.69,
+   "who": "Nora",
+   "text": "The first set word is union. It merges two result sets into one, and anyone in both shows up just once. So union gives you everyone who's an author or a translator. You can even add a little label column saying which they are.",
+   "section": "think"
+  },
+  {
+   "t": 564.18,
+   "who": "Sam",
+   "text": "Both circles. All of it.",
+   "section": "think"
+  },
+  {
+   "t": 565.82,
+   "who": "Nora",
+   "text": "Now here's the puzzle. There are two more words: intersect and except. One finds the people in both circles. The other finds people in one circle but not the other. Which is which? And how would you get the authors who never translate?",
+   "section": "think"
+  },
+  {
+   "t": 581.93,
+   "who": "Sam",
+   "text": "Hmm. Okay give me a second.",
+   "section": "think"
+  },
+  {
+   "t": 583.78,
+   "who": "Nora",
+   "text": "Take a few seconds.",
+   "section": "think"
+  },
+  {
+   "t": 590.62,
+   "who": "Nora",
+   "text": "Intersect is the overlap. People who are both authors and translators. Except is subtraction. Authors except translators leaves the authors who never translate.",
+   "section": "answer"
+  },
+  {
+   "t": 601.32,
+   "who": "Sam",
+   "text": "I got intersect. I'll be honest, I had except backwards for a second.",
+   "section": "answer"
+  },
+  {
+   "t": 605.94,
+   "who": "Nora",
+   "text": "Order matters with except. Translators except authors gives you the opposite group. And it works for books too. Which books were translated by both Sophie Hughes and Margaret Jull Costa? Get each translator's books, then intersect them.",
+   "section": "answer"
+  },
+  {
+   "t": 621.73,
+   "who": "Sam",
+   "text": "Can I combine more than two sets?",
+   "section": "answer"
+  },
+  {
+   "t": 623.93,
+   "who": "Nora",
+   "text": "Yes, just keep chaining them. One rule though. The sets have to match in shape. Same number of columns, same kinds of data.",
+   "section": "answer"
+  },
+  {
+   "t": 632.16,
+   "who": "Sam",
+   "text": "Makes sense. You can't stack a list of names on top of a list of dates.",
+   "section": "answer"
+  },
+  {
+   "t": 636.91,
+   "who": "Nora",
+   "text": "Right. Union for everyone, intersect for the overlap, except for the difference.",
+   "section": "answer"
+  },
+  {
+   "t": 643.37,
+   "who": "Sam",
+   "text": "Last big one?",
+   "section": "groups"
+  },
+  {
+   "t": 644.3,
+   "who": "Nora",
+   "text": "Groups. Remember aggregates from last time? Count, average, the biggest, the smallest.",
+   "section": "groups"
+  },
+  {
+   "t": 650.48,
+   "who": "Sam",
+   "text": "They squash a whole column down to one number.",
+   "section": "groups"
+  },
+  {
+   "t": 653.78,
+   "who": "Nora",
+   "text": "Right. The average of all the ratings, one number. But what if I want the average rating for each book?",
+   "section": "groups"
+  },
+  {
+   "t": 661.18,
+   "who": "Sam",
+   "text": "Oh. You'd have to do it book by book.",
+   "section": "groups"
+  },
+  {
+   "t": 663.84,
+   "who": "Nora",
+   "text": "Or say group by. Group by book id puts all the ratings for the same book into one pile. Then the average runs on each pile separately.",
+   "section": "groups"
+  },
+  {
+   "t": 673.47,
+   "who": "Sam",
+   "text": "Like sorting laundry by colour and then counting each pile.",
+   "section": "groups"
+  },
+  {
+   "t": 677.71,
+   "who": "Nora",
+   "text": "That's it. Now say you only want books that average above four. You might reach for where.",
+   "section": "groups"
+  },
+  {
+   "t": 684.17,
+   "who": "Sam",
+   "text": "That's what I was going to say.",
+   "section": "groups"
+  },
+  {
+   "t": 686.4,
+   "who": "Nora",
+   "text": "Close. But where filters single rows, before the grouping happens. To filter whole groups, you use having. Having an average above four.",
+   "section": "groups"
+  },
+  {
+   "t": 696.17,
+   "who": "Sam",
+   "text": "So where checks each sock. Having checks each pile.",
+   "section": "groups"
+  },
+  {
+   "t": 699.83,
+   "who": "Nora",
+   "text": "Perfect. You can still sort the piles with order by, best rated first. Or use count instead of average to see how many ratings each book got.",
+   "section": "groups"
+  },
+  {
+   "t": 709.96,
+   "who": "Sam",
+   "text": "So basically group by makes the piles, and having throws out the piles you don't want.",
+   "section": "groups"
+  },
+  {
+   "t": 716.14,
+   "who": "Nora",
+   "text": "Exactly. Where filters rows, having filters groups.",
+   "section": "groups"
+  },
+  {
+   "t": 724.34,
+   "who": "Nora",
+   "text": "Okay. Three things to remember. Sam, want to try?",
+   "section": "recap"
+  },
+  {
+   "t": 727.82,
+   "who": "Sam",
+   "text": "One. Split things into separate tables and link them. Authors in one place, books in another.",
+   "section": "recap"
+  },
+  {
+   "t": 734.42,
+   "who": "Nora",
+   "text": "Yes. And the kinds of link?",
+   "section": "recap"
+  },
+  {
+   "t": 736.34,
+   "who": "Sam",
+   "text": "One to one, one to many, many to many. And many to many gets its own little table.",
+   "section": "recap"
+  },
+  {
+   "t": 742.16,
+   "who": "Nora",
+   "text": "The junction table. Good. Two?",
+   "section": "recap"
+  },
+  {
+   "t": 744.29,
+   "who": "Sam",
+   "text": "Keys. A primary key is unique for every row. A foreign key is another table's primary key, pointing back at it.",
+   "section": "recap"
+  },
+  {
+   "t": 752.17,
+   "who": "Nora",
+   "text": "Perfect. Three?",
+   "section": "recap"
+  },
+  {
+   "t": 753.23,
+   "who": "Sam",
+   "text": "Asking across tables. Subqueries, joins, and the set words.",
+   "section": "recap"
+  },
+  {
+   "t": 757.42,
+   "who": "Nora",
+   "text": "And I'd add groups. Group by makes the piles, having filters the piles. Plus one warning: an inner join only keeps the matches.",
+   "section": "recap"
+  },
+  {
+   "t": 766.44,
+   "who": "Sam",
+   "text": "Separate tables for separate things, and a link between them.",
+   "section": "recap"
+  },
+  {
+   "t": 770.77,
+   "who": "Nora",
+   "text": "You were listening.",
+   "section": "recap"
+  },
+  {
+   "t": 772.47,
+   "who": "Nora",
+   "text": "Next time, we stop using other people's databases and design our own. Choosing the tables, choosing the types of data, and writing the rules that keep it all honest.",
+   "section": "outro"
+  },
+  {
+   "t": 783.81,
+   "who": "Sam",
+   "text": "So this time I get to draw the E R diagram.",
+   "section": "outro"
+  },
+  {
+   "t": 786.76,
+   "who": "Nora",
+   "text": "This time you draw it. Thanks for listening to Table Talk.",
+   "section": "outro"
+  }
+ ],
+ "report": {
+  "total_s": 794.9,
+  "LUFS": -16.5,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 22.3
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "total": 307.55,
+ "gap": 1.2,
+ "chapters": [
+  {
+   "id": "s1",
+   "title": "What is a database?",
+   "start": 0.0,
+   "dur": 65.2
+  },
+  {
+   "id": "s2",
+   "title": "Talking to a database",
+   "start": 66.41,
+   "dur": 68.95
+  },
+  {
+   "id": "s3",
+   "title": "SELECT: choosing columns",
+   "start": 136.56,
+   "dur": 82.08
+  },
+  {
+   "id": "s4",
+   "title": "WHERE: choosing rows",
+   "start": 219.84,
+   "dur": 87.7
+  }
+ ]
+}
