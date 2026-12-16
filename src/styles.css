@@ -285,3 +285,18 @@ table.data td.hit, table.data th.hit { outline: 4px solid var(--pink); outline-o
 .eplist .ep b { display: block; font-size: 1rem; line-height: 1.2; }
 .eplist .ep .len { font: 600 0.75rem var(--mono); color: var(--soft); }
 @media (max-width: 1100px) { .pod-head { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } .pod-grid .season { grid-row: auto; position: static; max-height: none; } }
+
+/* phones (iPhone X is 375px wide) */
+@media (max-width: 700px) {
+  .topin { gap: 0.5rem; padding: 0 0.7rem; }
+  .brand { font-size: 1rem; font-stretch: 100%; }
+  .toplink { font-size: 0.8rem; padding: 0.05rem 0.6rem; white-space: nowrap; border-width: 2px; }
+  .xp { font-size: 0.8rem; padding: 0.1rem 0.55rem; border-width: 2px; }
+  .pod-grid .player-panel { order: -1; scroll-margin-top: calc(var(--topbar) + 0.6rem); }
+  .pod-grid .transcript { max-height: 65vh; }
+  .chapters { max-height: 13.5rem; overflow-y: auto; padding: 0 0.3rem 0.3rem 0; overscroll-behavior: contain; }
+  .ctl { flex-wrap: wrap; row-gap: 0.4rem; }
+  .ctl .scrub { order: -1; flex: 1 0 100%; height: 1.8rem; }
+  .ws .alltasks { display: none; } /* the numbered dots above already switch tasks */
+  .chapters button { white-space: normal; font-size: 0.88rem; grid-template-columns: 2.8rem minmax(0, 1fr) auto; align-items: start; padding: 0.45rem 0.6rem; }
+}

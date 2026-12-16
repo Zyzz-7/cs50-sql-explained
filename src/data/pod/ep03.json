@@ -11,858 +11,862 @@
   "Constraints like primary key, foreign key, check, default, not null and unique are rules the database enforces for you.",
   "Designs change: alter table lets you rename, add and drop without starting over."
  ],
- "src": null,
- "total": 0,
- "pending": true,
- "words": 2105,
+ "src": "/media/pod/ep03.mp3",
+ "total": 828.66,
  "sections": [
   {
    "id": "cold",
    "title": "Cold open: Charlie on the MTA",
-   "start": 0,
-   "dur": 0
+   "start": 0.0,
+   "dur": 48.45
   },
   {
    "id": "intro",
    "title": "Welcome",
-   "start": 0,
-   "dur": 0
+   "start": 54.283,
+   "dur": 20.83
   },
   {
    "id": "schema",
    "title": "Schemas and normalizing",
-   "start": 0,
-   "dur": 0
+   "start": 75.463,
+   "dur": 96.27
   },
   {
    "id": "relating",
    "title": "Relating and creating tables",
-   "start": 0,
-   "dur": 0
+   "start": 176.266,
+   "dur": 97.39
   },
   {
    "id": "types",
    "title": "Storage classes",
-   "start": 0,
-   "dur": 0
+   "start": 274.756,
+   "dur": 107.43
   },
   {
    "id": "affinity",
    "title": "Type affinities",
-   "start": 0,
-   "dur": 0
+   "start": 386.719,
+   "dur": 92.64
   },
   {
    "id": "constraints",
    "title": "Constraints",
-   "start": 0,
-   "dur": 0
+   "start": 480.459,
+   "dur": 99.25
   },
   {
    "id": "think",
    "title": "Altering tables",
-   "start": 0,
-   "dur": 0
+   "start": 584.242,
+   "dur": 74.01
   },
   {
    "id": "answer",
    "title": "The swipes table",
-   "start": 0,
-   "dur": 0
+   "start": 663.785,
+   "dur": 79.64
   },
   {
    "id": "recap",
    "title": "Three things to remember",
-   "start": 0,
-   "dur": 0
+   "start": 747.958,
+   "dur": 57.96
   },
   {
    "id": "outro",
    "title": "Next time",
-   "start": 0,
-   "dur": 0
+   "start": 806.268,
+   "dur": 18.25
   }
  ],
  "lines": [
   {
-   "t": 0,
+   "t": 0.0,
    "who": "Nora",
    "text": "Here's a song about a database design problem.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 2.75,
    "who": "Sam",
    "text": "That is not a sentence I expected to hear today.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 5.63,
    "who": "Nora",
    "text": "Around nineteen forty-nine, Boston's subway brought in a fare increase. And part of the fare was charged on the way out. You paid when you got on, and paid again when you got off.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 16.35,
    "who": "Sam",
    "text": "Okay. Annoying but fine.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 17.79,
    "who": "Nora",
    "text": "A protest song came out of it, written for a political campaign. It's about a man named Charlie who boards the train without the extra nickel for the exit. So he can't get off. He just keeps riding under Boston.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 30.42,
    "who": "Sam",
    "text": "Oh no. Poor Charlie.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 31.62,
    "who": "Nora",
    "text": "The Kingston Trio made it a hit in nineteen fifty-nine. And years later, when Boston launched its rechargeable subway card, they named it the CharlieCard.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 40.84,
    "who": "Sam",
    "text": "That's amazing. So where's the database?",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 43.24,
    "who": "Nora",
    "text": "Every tap of that card becomes a row somewhere. Today we design the tables it lands in.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 54.28,
    "who": "Nora",
    "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 59.35,
    "who": "Sam",
    "text": "And I'm Sam. Last time we joined tables together. This time I'm guessing we get to build them?",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 65.96,
    "who": "Nora",
    "text": "Exactly right. Episode three: designing. How to decide which tables you need, what goes in them, and which rules keep them honest.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 75.46,
    "who": "Sam",
    "text": "Okay so where do you even start?",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 77.56,
    "who": "Nora",
    "text": "With a schema. A schema is the plan of a database. Which tables exist, which columns each one has, and what kind of data goes in each column.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 86.78,
    "who": "Sam",
    "text": "Like the floor plan of a house, before you build it.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 90.18,
    "who": "Nora",
    "text": "Nice. And SQLite will show you any database's floor plan with a command called dot schema. It's not SQL itself, it's a helper built into SQLite. It prints the commands that created each table.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 102.74,
    "who": "Sam",
    "text": "So I could peek at how the books database from episode one was built.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 107.25,
    "who": "Nora",
    "text": "You could, and you should. Now our project: Boston's subway. Stations, train lines, and riders. First attempt, one big table. Each row is one moment: a rider's name, a station, entered or exited, the fare, the balance.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 121.51,
    "who": "Sam",
    "text": "Honestly that sounds fine to me.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 123.6,
    "who": "Nora",
    "text": "Run it for a week. The same rider's name appears hundreds of times. Park Street appears thousands of times. Every repeat is a chance for a typo. And if a station gets renamed, you're fixing thousands of rows.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 137.2,
    "who": "Sam",
    "text": "Oh. Yeah that's a mess.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 138.71,
    "who": "Nora",
    "text": "So we split it. Riders get their own table, each with an id. Stations get their own table, each with an id. And the big table just keeps the ids.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 148.19,
    "who": "Sam",
    "text": "Foreign keys! From last episode.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 150.28,
    "who": "Nora",
    "text": "Foreign keys. That's called normalizing. Each kind of thing, each entity, gets its own table, and facts about it live there. A rider's address goes in the riders table, nowhere else.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 162.18,
    "who": "Sam",
    "text": "So basically one table per kind of thing.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 164.87,
    "who": "Nora",
    "text": "One table per kind of thing. Takeaway: if the same fact keeps repeating, it probably wants its own table.",
    "section": "schema"
   },
   {
-   "t": 0,
+   "t": 176.27,
    "who": "Sam",
    "text": "So now we have riders and stations. How do they connect?",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 180.12,
    "who": "Nora",
    "text": "Think it through. One rider visits many stations. One station sees many riders.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 185.56,
    "who": "Sam",
    "text": "Many on both sides. Many-to-many!",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 187.84,
    "who": "Nora",
    "text": "Many-to-many. Designers sketch that in an entity relationship diagram. Boxes for the entities, lines between them, and a little three-pronged mark called a crow's foot, which means many.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 200.65,
    "who": "Sam",
    "text": "Because it looks like a bird's foot. Cute.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 203.54,
    "who": "Nora",
    "text": "Now a subtle bit. On our diagram, every rider visits at least one station. But a station might have zero riders. Maybe it's closed for repairs.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 213.39,
    "who": "Sam",
    "text": "Wait who decides that?",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 214.91,
    "who": "Nora",
    "text": "You do. Those rules aren't laws of nature. They're design choices.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 219.45,
    "who": "Sam",
    "text": "Okay. And then we actually make the tables?",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 222.41,
    "who": "Nora",
    "text": "With create table. You name the table and list its columns. Riders has an id and a name. Stations has an id, a name, and a line, like the Red Line.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 232.54,
    "who": "Sam",
    "text": "And the many-to-many part?",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 234.33,
    "who": "Nora",
    "text": "A third table called visits, with just a rider id and a station id. Each row says this rider visited this station. That's a junction table. You'll also hear join table, or associative entity. Same thing.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 248.31,
    "who": "Sam",
    "text": "So basically it's the guest book between riders and stations.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 252.51,
    "who": "Nora",
    "text": "Oh I like that. One tip. Instead of typing it all by hand, people save it in a file, usually called schema dot sql, and run the file. Easy to read, easy to fix, easy to rebuild.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 264.7,
    "who": "Sam",
    "text": "And to start over?",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 265.94,
    "who": "Nora",
    "text": "Drop table deletes a table. Use it carefully. Takeaway: a many-to-many relationship needs a table in the middle.",
    "section": "relating"
   },
   {
-   "t": 0,
+   "t": 274.76,
    "who": "Sam",
    "text": "Okay so does a column care what you put in it?",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 278.24,
    "who": "Nora",
    "text": "Let's see. Every value SQLite stores belongs to one of five storage classes. Think of them as five kinds of box.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 286.71,
    "who": "Sam",
    "text": "Five. Go.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 287.39,
    "who": "Nora",
    "text": "Null, which is nothing at all, our old friend from episode one. Integer, for whole numbers. Real, for numbers with a decimal point. Text, for characters, like names. And blob.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 300.63,
    "who": "Sam",
    "text": "Blob? Like the movie monster?",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 302.82,
    "who": "Nora",
    "text": "It stands for binary large object. Raw bytes, like an image or a sound file, stored exactly as given.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 310.47,
    "who": "Sam",
    "text": "Null, integer, real, text, blob.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 312.89,
    "who": "Nora",
    "text": "That's it. And each class covers several exact types underneath. A small integer takes fewer bytes than a huge one. SQLite handles that. You just pick the class.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 325.07,
    "who": "Sam",
    "text": "Easy then. Name is text, id is integer.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 328.02,
    "who": "Nora",
    "text": "Mostly. Then you meet money. Let's store a fare of ten cents. Three options, each with a catch. As an integer, it's ten. But ten what? Cents? Dollars? Someone later has to guess.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 341.48,
    "who": "Sam",
    "text": "As text then. A dollar sign and zero point one zero.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 345.42,
    "who": "Nora",
    "text": "Readable. But now it's just characters, so adding up fares gets awkward.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 350.86,
    "who": "Sam",
    "text": "Okay real. Zero point one.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 352.83,
    "who": "Nora",
    "text": "The sneaky one. Computers store reals in binary, and one tenth can't be stored exactly in binary. Ask most programming languages to add point one and point two, and you get point three, a long row of zeros, then a four.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 369.4,
    "who": "Sam",
    "text": "No way.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 369.93,
    "who": "Nora",
    "text": "Way. Tiny errors, and over millions of fares they can add up.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 374.54,
    "who": "Sam",
    "text": "So no perfect answer.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 376.13,
    "who": "Nora",
    "text": "Just trade-offs. Takeaway: picking a type is a design decision, not a formality.",
    "section": "types"
   },
   {
-   "t": 0,
+   "t": 386.72,
    "who": "Sam",
    "text": "Wait. When I create a table, I tell each column its type?",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 390.8,
    "who": "Nora",
    "text": "You can. But here's a SQLite quirk. A column's type isn't a strict rule. It's a preference. SQLite calls it a type affinity.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 399.67,
    "who": "Sam",
    "text": "Affinity. Like it has a crush on a type.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 402.53,
    "who": "Nora",
    "text": "Pretty much. The column tries to convert whatever you give it into the type it likes. Give an integer column the characters two and five, as text, and it stores the number twenty-five. Give a text column the number twenty-five, and it stores text.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 420.2,
    "who": "Sam",
    "text": "Huh. Helpful.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 421.13,
    "who": "Nora",
    "text": "There are five affinities: text, integer, real, blob, and numeric. Numeric is the flexible one. It turns a value into an integer or a real, whichever fits best. And a column with no type at all gets numeric by default.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 436.72,
    "who": "Sam",
    "text": "What about true or false? Like is this card lost?",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 440.23,
    "who": "Nora",
    "text": "SQLite has no boolean type. People use the integers zero and one instead.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 445.45,
    "who": "Sam",
    "text": "Zero for no, one for yes. Old school.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 448.1,
    "who": "Nora",
    "text": "So in our schema file we add types. Riders: id is integer, name is text. Stations: id integer, name and line text. Visits: two integers.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 457.83,
    "who": "Sam",
    "text": "And bigger systems, like MySQL or PostgreSQL? Same deal?",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 461.83,
    "who": "Nora",
    "text": "The syntax shifts a little, but most of what you learn here carries over.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 467.05,
    "who": "Sam",
    "text": "So basically a column's type is a strong suggestion.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 470.77,
    "who": "Nora",
    "text": "A strong suggestion. Takeaway: in SQLite, each column has an affinity, a preferred type it tries to convert values into.",
    "section": "affinity"
   },
   {
-   "t": 0,
+   "t": 480.46,
    "who": "Sam",
    "text": "So can anyone put anything in these tables?",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 483.48,
    "who": "Nora",
    "text": "Not if we add constraints. A constraint is a rule the database enforces for you, so bad data gets turned away at the door.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 492.07,
    "who": "Sam",
    "text": "A bouncer.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 492.77,
    "who": "Nora",
    "text": "A bouncer. Two kinds. Table constraints first. Primary key, that's the column that's unique for every row. And foreign key, which says this value must already exist as a primary key in another table.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 506.77,
    "who": "Sam",
    "text": "So I can't log a visit by rider nine thousand if there's no rider nine thousand.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 512.39,
    "who": "Nora",
    "text": "Exactly. Now, visits. Does it need a primary key?",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 515.84,
    "who": "Sam",
    "text": "Hmm. The rider and the station together?",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 518.65,
    "who": "Nora",
    "text": "Good guess. That's a composite primary key, two columns that are unique together. But a rider visits the same station twice. Every morning, in fact.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 529.06,
    "who": "Sam",
    "text": "Oh right. The commute.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 530.61,
    "who": "Nora",
    "text": "So that won't work. You can give visits its own id column instead. And even if you don't, SQLite quietly gives every row a hidden row id.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 540.25,
    "who": "Sam",
    "text": "Sneaky. And the other kind?",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 542.15,
    "who": "Nora",
    "text": "Column constraints. Four of them. Check tests a condition, like an amount must be more than zero. Default fills in a value when you don't give one. Not null means it can't be empty. And unique means no two rows share a value.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 557.97,
    "who": "Sam",
    "text": "So a station's name should be not null and unique.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 561.49,
    "who": "Nora",
    "text": "Spot on. The line is not null too. But a rider's name, we leave optional.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 566.63,
    "who": "Sam",
    "text": "Does a primary key need not null and unique as well?",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 570.28,
    "who": "Nora",
    "text": "It already has both. A primary key implies them. Takeaway: constraints are rules you write once, and the database guards them forever.",
    "section": "constraints"
   },
   {
-   "t": 0,
+   "t": 584.24,
    "who": "Sam",
    "text": "Okay so our design is finished. Right?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 586.87,
    "who": "Nora",
    "text": "Designs are never finished. In Boston, riders don't sign up as people. They just carry a CharlieCard. So let's swap riders for cards.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 596.08,
    "who": "Sam",
    "text": "Charlie's back!",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 597.12,
    "who": "Nora",
    "text": "He never really left. A card is loaded with money and swiped at stations. It can be swiped many times, but at only one station at a time. So instead of visits, we'll track swipes.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 609.51,
    "who": "Sam",
    "text": "Do we delete everything and start again?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 612.28,
    "who": "Nora",
    "text": "No. There's a command called alter table. It can rename a table, so visits becomes swipes. It can add a column, rename a column, or drop a column.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 622.39,
    "who": "Sam",
    "text": "And riders? Drop table?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 623.98,
    "who": "Nora",
    "text": "Yes, with one catch. Visits still points at riders with a foreign key, and SQLite checks those. So you remove the rider id column first, then drop riders.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 634.64,
    "who": "Sam",
    "text": "Unplug it before you throw it out.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 637.0,
    "who": "Nora",
    "text": "Exactly. Or you just edit the schema file and rebuild.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 640.74,
    "who": "Sam",
    "text": "Got it. So what goes in a swipe?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 642.95,
    "who": "Nora",
    "text": "Here's a puzzle. Each swipe has a type and an amount of money. What rules would you put on those two? Which types should be allowed? And is there an amount that should never be stored?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 655.69,
    "who": "Sam",
    "text": "Hmm. Let me think.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 656.94,
    "who": "Nora",
    "text": "Take a few seconds.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 663.78,
    "who": "Nora",
    "text": "Here's the lecture's answer. The type must be one of three words: enter, exit, or deposit. A check constraint, using the keyword in, keeps anything else out.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 674.44,
    "who": "Sam",
    "text": "Deposit. Right. Putting money on the card is a swipe too.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 678.31,
    "who": "Nora",
    "text": "It is. And the amount can never be zero. Another check. A swipe that moves no money isn't really a swipe. Both columns are also not null.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 687.62,
    "who": "Sam",
    "text": "I got enter and exit. I missed deposit.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 690.26,
    "who": "Nora",
    "text": "Most people do. The lecture also asks whether you could write that type rule with or instead of in. A nice one to try in the lessons.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 699.29,
    "who": "Sam",
    "text": "What else is in there?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 700.79,
    "who": "Nora",
    "text": "A date and time column. Its default is current timestamp. So if you don't say when, it stamps the year, month, day, hour, minute and second for you.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 710.84,
    "who": "Sam",
    "text": "Like a receipt printer.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 712.4,
    "who": "Nora",
    "text": "Like a receipt printer. It uses numeric affinity, because numeric stores dates and times just fine. The amount is numeric too.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 720.95,
    "who": "Sam",
    "text": "So basically a swipe has an id, a card id, a station id, a type, a time, and an amount.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 726.86,
    "who": "Nora",
    "text": "That's the whole table. Card id is a foreign key to cards, and station id is a foreign key to stations.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 733.85,
    "who": "Sam",
    "text": "And Charlie finally gets an exit swipe.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 736.5,
    "who": "Nora",
    "text": "Finally. Takeaway: good constraints turn your design decisions into rules the database checks for you.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 747.96,
    "who": "Sam",
    "text": "Okay three things. Let me try.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 750.02,
    "who": "Nora",
    "text": "Go for it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 750.71,
    "who": "Sam",
    "text": "One. Normalize. Every kind of thing gets its own table, and you connect them with ids instead of repeating names.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 758.48,
    "who": "Nora",
    "text": "Yes. One table per kind of thing. And a many-to-many relationship gets a junction table in the middle.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 765.49,
    "who": "Sam",
    "text": "Two. Types. SQLite has five storage classes: null, integer, real, text, and blob. And columns have affinities, which are strict rules about type.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 775.46,
    "who": "Nora",
    "text": "Almost. Affinities are preferences, not strict rules. SQLite converts values when it can. And remember the ten-cent fare: even picking a type is a trade-off.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 786.25,
    "who": "Sam",
    "text": "Right, preferences. Three. Constraints. Primary key, foreign key, check, default, not null, unique. The bouncers.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 794.02,
    "who": "Nora",
    "text": "The bouncers. And when the design changes, alter table lets you rename, add and drop without starting over.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 801.38,
    "who": "Sam",
    "text": "That was more than three things.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 803.58,
    "who": "Nora",
    "text": "It was three things, with friends.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 806.27,
    "who": "Nora",
    "text": "Next time, we finally put data in. Inserting rows, updating them, and deleting them, without breaking all the rules we just wrote.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 814.86,
    "who": "Sam",
    "text": "So the bouncers finally get to work.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 817.24,
    "who": "Nora",
    "text": "They do. Until then, pick an app you use and ask what its tables would be. Thanks for listening to Table Talk.",
    "section": "outro"
   }
- ]
+ ],
+ "report": {
+  "total_s": 828.7,
+  "LUFS": -17.2,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 22.5
+ }
 }

@@ -28,12 +28,15 @@ export const Podcast: React.FC = () => {
   const li = live ? ep!.lines.findLastIndex((l) => t >= l.t - 0.1) : -1;
   const curRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<HTMLElement>(null);
   // keep the current line centred inside the transcript panel only (never scroll the page itself)
   useEffect(() => { const box = boxRef.current, el = curRef.current; if (!box || !el) return;
     box.scrollTo({ top: el.offsetTop - box.offsetTop - box.clientHeight / 2 + el.clientHeight / 2, behavior: "smooth" }); }, [li]);
   useEffect(() => { boxRef.current?.scrollTo({ top: 0 }); }, [n]);
 
-  function pick(k: number, play = false) { setN(k); setPref("pod-ep", k); setT(0); setPlaying(false); autoplay.current = play && !byN.get(k)?.pending; }
+  function pick(k: number, play = false) { setN(k); setPref("pod-ep", k); setT(0); setPlaying(false); autoplay.current = play && !byN.get(k)?.pending;
+    // on a phone the player sits above the list: bring it back into view
+    if (matchMedia("(max-width: 700px)").matches) requestAnimationFrame(() => playerRef.current?.scrollIntoView({ block: "start" })); }
   const toSection = (id: string) => { const box = boxRef.current, h = box?.querySelector(`[data-sec="${id}"]`) as HTMLElement | null; if (box && h) box.scrollTo({ top: h.offsetTop - box.offsetTop - 8, behavior: "smooth" }); };
 
   useEffect(() => {
@@ -79,7 +82,7 @@ export const Podcast: React.FC = () => {
           <span className="kicker">The podcast · listen before you dive in</span>
           <h1 className="riso" style={{ marginTop: "0.4rem" }}>Table Talk</h1>
         </div>
-        <p className="muted">The whole course as a conversation between Nora, who knows it, and Sam, who's learning it with you. Stories, analogies and the big ideas, so the hands-on lessons have somewhere to land. Pick any episode on the left.</p>
+        <p className="muted">The whole course as a conversation between Nora, who knows it, and Sam, who's learning it with you. Stories, analogies and the big ideas, so the hands-on lessons have somewhere to land. Pick any episode from the list.</p>
       </header>
 
       <div className="pod-grid">
@@ -98,12 +101,12 @@ export const Podcast: React.FC = () => {
                 </button>
               );
             })}
-            {ready.length < eps.length && <div className="muted" style={{ fontSize: "0.8rem", padding: "0.6rem 0.4rem 0" }}>📄 = script ready, audio being recorded. Google limits how many recordings a day, so the rest arrives tomorrow around 9:15. Until then you can read them.</div>}
+            {ready.length < eps.length && <div className="muted" style={{ fontSize: "0.8rem", padding: "0.6rem 0.4rem 0" }}>📄 = script ready, audio being recorded. Each one appears here as soon as it is recorded. Until then you can read it.</div>}
           </div>
         </nav>
 
         {/* 2 · the selected episode */}
-        <section className="panel blue" aria-label="Player">
+        <section className="panel blue player-panel" aria-label="Player" ref={playerRef}>
           {ep && (
             <div className="panel-body" style={{ display: "grid", gap: "1rem", alignContent: "start" }}>
               <div className="row" style={{ gap: "1rem", flexWrap: "nowrap" }}>

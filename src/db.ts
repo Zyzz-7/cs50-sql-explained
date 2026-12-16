@@ -25,7 +25,11 @@ export async function freshDb(name: DbName): Promise<Database> {
 export type Result = { columns: string[]; rows: (string | number | null)[][] };
 export type RunOutcome = { ok: true; results: Result[] } | { ok: false; error: string; hint?: string };
 
+/** Phones type “smart” quotes; SQL needs straight ones. */
+export const straighten = (sql: string) => sql.replace(/[\u201C\u201D\u201E]/g, '"').replace(/[\u2018\u2019\u201A]/g, "'");
+
 export function run(db: Database, sql: string): RunOutcome {
+  sql = straighten(sql);
   try {
     const res = db.exec(sql);
     return { ok: true, results: res.map((r) => ({ columns: r.columns, rows: r.values as Result["rows"] })) };

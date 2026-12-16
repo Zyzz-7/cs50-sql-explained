@@ -98,7 +98,7 @@ export const TerminalSim: React.FC<{ next?: () => void }> = ({ next }) => {
         <div className="term" onClick={() => inRef.current?.focus()}>
           {lines.map((l, i) => <div key={i} className={`line ${l.cls}`}>{l.text}</div>)}
           <div className="line"><span className={mode === "shell" ? "p" : "ps"}>{prompt}</span>
-            <input ref={inRef} value={input} autoFocus aria-label="terminal input" spellCheck={false} autoCapitalize="off" autoComplete="off"
+            <input ref={inRef} value={input} autoFocus aria-label="terminal input" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") { const v = input; setInput(""); submit(v); }

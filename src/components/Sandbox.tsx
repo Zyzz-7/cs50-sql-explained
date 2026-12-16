@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { Database } from "sql.js";
-import { freshDb, lint, run, sameResult, type DbName, type Result } from "../db";
+import { freshDb, lint, run, sameResult, straighten, type DbName, type Result } from "../db";
 import { DataTable, DeeIcon, Sql, award, isDone } from "../ui";
 
 export type Task = { id: string; prompt: React.ReactNode; answer: string; ordered?: boolean; hints: string[]; xp?: number };
@@ -91,7 +91,7 @@ export const Sandbox: React.FC<{ db: DbName; tasks: Task[]; start?: string; onAl
               </div>
             ))}
           </div>
-          <div>
+          <div className="alltasks">
             <div className="label" style={{ marginBottom: "0.3rem" }}>All tasks · {doneN}/{tasks.length}</div>
             <div className="tasklist">
               {tasks.map((tk, i) => (
@@ -112,8 +112,8 @@ export const Sandbox: React.FC<{ db: DbName; tasks: Task[]; start?: string; onAl
       {/* RIGHT: write, run, see */}
       <section className="panel blue" aria-label="Editor and result">
         <div className="editor-box">
-          <textarea ref={ta} value={sql} spellCheck={false} aria-label="SQL editor" placeholder='SELECT * FROM "movies";'
-            onChange={(e) => setSql(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } }} />
+          <textarea ref={ta} value={sql} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" aria-label="SQL editor" placeholder='SELECT * FROM "movies";'
+            onChange={(e) => setSql(straighten(e.target.value))} onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } }} />
         </div>
         <div className="toolbar">
           <button className="primary" onClick={go} disabled={!db}>▶ Run <kbd>Ctrl ↵</kbd></button>
