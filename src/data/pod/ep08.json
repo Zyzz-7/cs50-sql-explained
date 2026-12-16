@@ -11,834 +11,838 @@
   "Hand in three files: a design document with a diagram and a short video, a commented schema, and commented queries.",
   "The design document's job is to make your thinking visible, so explain why, not just what."
  ],
- "src": null,
- "total": 0,
- "pending": true,
- "words": 2123,
+ "src": "/media/pod/ep08.mp3",
+ "total": 816.08,
  "sections": [
   {
    "id": "cold",
    "title": "Cold open: the genes that became dates",
-   "start": 0,
-   "dur": 0
+   "start": 0.0,
+   "dur": 50.36
   },
   {
    "id": "intro",
    "title": "Welcome",
-   "start": 0,
-   "dur": 0
+   "start": 56.193,
+   "dur": 20.48
   },
   {
    "id": "ask",
    "title": "What the project asks for",
-   "start": 0,
-   "dur": 0
+   "start": 77.023,
+   "dur": 88.24
   },
   {
    "id": "idea",
    "title": "Finding your idea",
-   "start": 0,
-   "dur": 0
+   "start": 169.796,
+   "dur": 84.85
   },
   {
    "id": "scope",
    "title": "Keeping it doable",
-   "start": 0,
-   "dur": 0
+   "start": 255.746,
+   "dur": 69.33
   },
   {
    "id": "think",
    "title": "Your turn: what would the tables be?",
-   "start": 0,
-   "dur": 0
+   "start": 329.609,
+   "dur": 36.52
   },
   {
    "id": "answer",
    "title": "From a list to a diagram",
-   "start": 0,
-   "dur": 0
+   "start": 371.662,
+   "dur": 84.21
   },
   {
    "id": "build",
    "title": "Design document, schema and queries",
-   "start": 0,
-   "dur": 0
+   "start": 456.972,
+   "dur": 103.67
   },
   {
    "id": "plan",
    "title": "A plan in milestones, and the video",
-   "start": 0,
-   "dur": 0
+   "start": 565.175,
+   "dur": 93.25
   },
   {
    "id": "pitfalls",
    "title": "Common pitfalls",
-   "start": 0,
-   "dur": 0
+   "start": 659.525,
+   "dur": 72.7
   },
   {
    "id": "recap",
    "title": "Three things to remember",
-   "start": 0,
-   "dur": 0
+   "start": 736.758,
+   "dur": 54.22
   },
   {
    "id": "outro",
    "title": "Send-off",
-   "start": 0,
-   "dur": 0
+   "start": 791.328,
+   "dur": 20.61
   }
  ],
  "lines": [
   {
-   "t": 0,
+   "t": 0.0,
    "who": "Nora",
    "text": "Here's a true story. In twenty twenty, scientists renamed some human genes.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 5.02,
    "who": "Sam",
    "text": "Renamed them? Why would you rename a gene?",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 7.84,
    "who": "Nora",
    "text": "Because of spreadsheets. One gene was written March one. Another was Sept one. Type those into Excel and it quietly decides you meant a date. The first of March. The first of September.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 20.22,
    "who": "Sam",
    "text": "Oh no. So the data just changes under you.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 23.04,
    "who": "Nora",
    "text": "In lots of shared research files. So the committee that names human genes stopped fighting it. March one became March F one. Sept one became Septin one.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 33.22,
    "who": "Sam",
    "text": "They changed the names to suit the software. That's amazing and a bit sad.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 38.17,
    "who": "Nora",
    "text": "A bit. But here's today's lesson. When you design your own database, you decide what a value is. A name is text. A date is a date. Nobody guesses for you.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 48.48,
    "who": "Sam",
    "text": "And today we design our own.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 56.19,
    "who": "Nora",
    "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 61.65,
    "who": "Sam",
    "text": "And I'm Sam. Last time we scaled all the way up to big servers and copies of databases. Today we come back home.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 70.15,
    "who": "Nora",
    "text": "Home is right. Episode eight, the last one: the final project. Your very own database.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 77.02,
    "who": "Sam",
    "text": "Okay so what does the final project actually ask for?",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 80.38,
    "who": "Nora",
    "text": "In one sentence: build your own database, about something that interests you or solves a real problem, and explain your thinking. The project page even says the goal of the design document is to make your thinking visible.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 94.44,
    "who": "Sam",
    "text": "Make your thinking visible. I like that.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 96.98,
    "who": "Nora",
    "text": "You hand in three files. First, a design document, a file called design dot M D. It's written in Markdown, which is plain text with a little light formatting.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 106.99,
    "who": "Sam",
    "text": "And the other two?",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 108.13,
    "who": "Nora",
    "text": "Second, schema dot sequel. That's the create table, create index and create view statements that build your database, with short comments. Third, queries dot sequel: the select, insert, update and delete statements people would typically run on it, also commented.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 124.85,
    "who": "Sam",
    "text": "So one file to explain it, one to build it, one to use it.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 128.52,
    "who": "Nora",
    "text": "Nicely put. And the design document has to include two more things: an entity relationship diagram, and a video overview, no more than three minutes long.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 138.28,
    "who": "Sam",
    "text": "Can I do it with friends?",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 139.86,
    "who": "Nora",
    "text": "With one or two classmates, so three people at most. Everyone has to contribute equally, and the scope grows with the group. Two people, twice the project. Three people, three times.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 151.39,
    "who": "Sam",
    "text": "Fair. And when's it due?",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 152.91,
    "who": "Nora",
    "text": "As we record this, the page says the thirtieth of June, twenty twenty-seven. Always check the page itself, though.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 160.13,
    "who": "Sam",
    "text": "Got it. Three files, one diagram, one short video.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 163.3,
    "who": "Nora",
    "text": "That's the whole shopping list.",
    "section": "ask"
   },
   {
-   "t": 0,
+   "t": 169.8,
    "who": "Sam",
    "text": "Okay here's my real problem. I have no idea what to build.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 173.53,
    "who": "Nora",
    "text": "Then don't start with databases. Start with your week. What do you keep track of? In a notes app, a spreadsheet, a paper notebook, or just your head?",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 183.12,
    "who": "Sam",
    "text": "Hmm. Like what, though?",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 184.6,
    "who": "Nora",
    "text": "Let me sketch a few. These are all made up, just to show the range. Imagine a climber who logs every route she tries: which gym, how hard, whether she finished it.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 195.1,
    "who": "Sam",
    "text": "Okay.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 195.42,
    "who": "Nora",
    "text": "Or someone who runs a little Sunday football league. Teams, players, matches, scores. Or a family recipe collection, where recipes share ingredients and every aunt has her own version.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 207.26,
    "who": "Sam",
    "text": "Ha. Or someone tracking houseplants and when they last got watered.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 211.58,
    "who": "Nora",
    "text": "Exactly. Or a volunteer at a food bank keeping track of donations and shifts.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 216.53,
    "who": "Sam",
    "text": "Are those from the course?",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 218.21,
    "who": "Nora",
    "text": "No, those are mine. But the project page itself lists a few ideas other students have tried: a music library with artists, albums and playlists, a personal finance tracker with accounts, transactions and budgets, and a way to find friends after moving to a new city.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 235.33,
    "who": "Sam",
    "text": "So the best ideas are boring things I already do.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 238.49,
    "who": "Nora",
    "text": "Things you already care about. You'll know which questions matter, and you'll have real examples to test with. The page asks for something that interests you, solves a real problem, or helps other people.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 251.62,
    "who": "Sam",
    "text": "Got it. Start from something you already track.",
    "section": "idea"
   },
   {
-   "t": 0,
+   "t": 255.75,
    "who": "Sam",
    "text": "But how big should it be? I can feel myself wanting to build the next Spotify.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 260.58,
    "who": "Nora",
    "text": "Everyone does. Here's the trick. The project is a database, not an app. No website, no buttons. Just tables, the rules on them, and the questions you'll ask.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 270.31,
    "who": "Sam",
    "text": "Oh. That already shrinks it a lot.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 272.41,
    "who": "Nora",
    "text": "Then aim for small but deep. Pick one corner of the problem and do it properly.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 277.31,
    "who": "Sam",
    "text": "How do I know it's deep enough?",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 279.23,
    "who": "Nora",
    "text": "A good gut check is the design document. The page says around a thousand words is likely enough. If you can't get near that, the project is probably too simple.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 289.14,
    "who": "Sam",
    "text": "So if I'm struggling to write about it, there's not enough there.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 293.17,
    "who": "Nora",
    "text": "Right. A single table of plants with a watering date? That's a list, not a database. But plants, rooms, care tasks, and a log of who did what and when? Now there are relationships to explain.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 305.0,
    "who": "Sam",
    "text": "And if it's too big?",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 306.24,
    "who": "Nora",
    "text": "Then cut, and write down what you cut. The design document has a place for limitations. Saying your database doesn't handle shared households yet is honest, and it's good design thinking.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 317.83,
    "who": "Sam",
    "text": "So basically a few tables that really talk to each other. Not fifty that barely do.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 322.97,
    "who": "Nora",
    "text": "Small but deep. That's the target.",
    "section": "scope"
   },
   {
-   "t": 0,
+   "t": 329.61,
    "who": "Nora",
    "text": "Okay, your turn. Think of something in your life you already track. In a list, a spreadsheet, a notebook, anything.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 337.3,
    "who": "Sam",
    "text": "Okay. I've got one.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 338.57,
    "who": "Nora",
    "text": "Remember the very first episode? Rows are things, columns are facts. So look at your list and ask: what are the things in it? Is there more than one kind of thing? And how do those things connect to each other?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 352.62,
    "who": "Sam",
    "text": "More than one kind of thing. So not just one big table.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 356.3,
    "who": "Nora",
    "text": "Probably not. Here's the question. If you turned that list into a database, what would the tables be?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 363.05,
    "who": "Sam",
    "text": "Hmm. Okay give me a moment.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 364.86,
    "who": "Nora",
    "text": "Take a few seconds.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 371.66,
    "who": "Nora",
    "text": "Here's a method that works on almost anything. The nouns become tables. The facts about each noun become columns. And the verbs between nouns become relationships.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 382.39,
    "who": "Sam",
    "text": "Let me try mine. I keep a spreadsheet of board games I lend to friends. Totally hypothetical friends who never give them back.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 390.69,
    "who": "Nora",
    "text": "Of course. So what are the nouns?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 392.86,
    "who": "Sam",
    "text": "Games. Friends. And lending, I guess?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 395.3,
    "who": "Nora",
    "text": "Lending is the interesting one. A friend can borrow many games, and a game gets borrowed by many friends over time. That's many to many, from episode two.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 405.44,
    "who": "Sam",
    "text": "Right. So what do I do with that?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 407.61,
    "who": "Nora",
    "text": "Loans get their own table, with a friend, a game, the date it went out and the date it came back.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 414.0,
    "who": "Sam",
    "text": "Oh. The loan is the thing in the middle. Like the table that linked authors and books.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 419.66,
    "who": "Nora",
    "text": "Exactly. Then you draw it. Boxes for entities, lines between them, and those little crow's feet at the ends that say one or many. That's your entity relationship diagram.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 430.85,
    "who": "Sam",
    "text": "Do I need special software?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 432.63,
    "who": "Nora",
    "text": "No. The page says pencil and paper is fine, just take a photo. Or use a tool like the Mermaid live editor, which draws diagrams from text. Then you put the image in your design document.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 444.88,
    "who": "Sam",
    "text": "So nouns, facts, verbs. Tables, columns, relationships.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 448.5,
    "who": "Nora",
    "text": "And your list will give different answers than Sam's board games. That's the point. Draw it before you build it.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 456.97,
    "who": "Sam",
    "text": "Okay I have a diagram. What goes in the design document?",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 460.95,
    "who": "Nora",
    "text": "The page names six things: purpose, scope, entities, relationships, optimizations and limitations. The template gives you questions for each. Write for someone who's taken a course like this one, and don't just say what you did. Say why.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 477.78,
    "who": "Sam",
    "text": "Like why I made loans a separate table.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 480.55,
    "who": "Nora",
    "text": "Exactly that. Then the schema. This is where episode three pays off. Normalize, which means each fact lives in one place. A friend's phone number sits in the friends table once, not copied onto every loan.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 495.1,
    "who": "Sam",
    "text": "So if it changes, I fix one row.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 497.37,
    "who": "Nora",
    "text": "Right. Then constraints, the rules the database enforces for you. A primary key on each table. Foreign keys, so a loan can't point at a game that doesn't exist. Not null where a value must be there.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 511.43,
    "who": "Sam",
    "text": "Okay.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 511.79,
    "who": "Nora",
    "text": "And a check, say, that a game isn't returned before it was lent.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 516.33,
    "who": "Sam",
    "text": "The anti spreadsheet. Nobody turns my games into dates.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 520.24,
    "who": "Nora",
    "text": "Exactly. Then optimizations. From episode six: add an index where a common query really needs one, not on every column, because indexes cost space and slow down writes.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 532.17,
    "who": "Sam",
    "text": "Right, the trade off.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 533.66,
    "who": "Nora",
    "text": "And from episode five, a view to save a query you'd otherwise retype, like every game that's out right now.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 541.26,
    "who": "Sam",
    "text": "And queries dot sequel?",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 542.89,
    "who": "Nora",
    "text": "The questions and changes people would really run. Who has my games? Record a new loan. Mark one returned. Each with a short comment.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 552.33,
    "who": "Sam",
    "text": "So the schema is the shape, and the queries are the life.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 556.38,
    "who": "Nora",
    "text": "Lovely. And the design document makes your thinking visible.",
    "section": "build"
   },
   {
-   "t": 0,
+   "t": 565.17,
    "who": "Sam",
    "text": "Okay this is a lot. Where do I actually start on day one?",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 569.0,
    "who": "Nora",
    "text": "Here's an order I'd suggest. It's not a course rule, just a sensible plan. One: pick the idea, and write down five questions you'd want it to answer.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 578.98,
    "who": "Sam",
    "text": "Questions first? Before tables?",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 581.06,
    "who": "Nora",
    "text": "Before tables. The questions tell you what the tables need. Two: list your entities and draw the diagram. Three: write the schema, and actually run it.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 591.19,
    "who": "Sam",
    "text": "Then put some data in?",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 592.66,
    "who": "Nora",
    "text": "A handful of made up rows. Four: write your queries and run them against that data. You'll find gaps. Good. Fix the schema and run it again. Five: add indexes and views where your queries show they'd help.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 606.4,
    "who": "Sam",
    "text": "And the design document at the very end?",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 609.08,
    "who": "Nora",
    "text": "Start it at step two and grow it as you go. You remember why you made a choice while you're making it, not three weeks later.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 617.46,
    "who": "Sam",
    "text": "Fair.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 617.8,
    "who": "Nora",
    "text": "Also, the course has a sample project, a database for managing students, instructors and submissions. Read it before you start.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 626.31,
    "who": "Sam",
    "text": "Then the video.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 627.32,
    "who": "Nora",
    "text": "No more than three minutes. It has to open with your project's title, your name, your GitHub and edX usernames, your city and country, and the date you recorded it. After that, slides, screenshots, a voiceover or you on camera.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 642.54,
    "who": "Sam",
    "text": "And where does it go?",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 643.94,
    "who": "Nora",
    "text": "YouTube, or a similar site if YouTube is blocked where you are. Unlisted is fine. Private is not.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 650.45,
    "who": "Sam",
    "text": "Then submit.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 651.25,
    "who": "Nora",
    "text": "Three steps: a form, a submit command, then open your gradebook so it can check you've finished. All three.",
    "section": "plan"
   },
   {
-   "t": 0,
+   "t": 659.52,
    "who": "Sam",
    "text": "Okay last thing. Where do people trip up?",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 662.22,
    "who": "Nora",
    "text": "Let me give you five. First, too big. Weeks pass and nothing runs. Cut to a core that works, and list the rest as limitations.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 670.52,
    "who": "Sam",
    "text": "Second?",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 670.98,
    "who": "Nora",
    "text": "Too small. One or two tables and nothing to explain. If the design document feels thin, the database probably is.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 678.42,
    "who": "Sam",
    "text": "Third.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 678.82,
    "who": "Nora",
    "text": "Repeated data. If you're typing the same name into many rows, that's a table waiting to happen. Fourth, the missing why. A schema without reasons is only half the project. Comments in both SQL files, and real explanations in the design document.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 694.95,
    "who": "Sam",
    "text": "And fifth?",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 695.61,
    "who": "Nora",
    "text": "The checklist. A video that runs over three minutes, or is set to private, or skips the opening details. Or forgetting the last step, opening your gradebook. Small things, but they're the ones that bite.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 708.98,
    "who": "Sam",
    "text": "What about working in a group?",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 710.95,
    "who": "Nora",
    "text": "Great, as long as everyone really contributes. The course audits submissions for academic honesty, and it's serious. You can be removed from the course and lose the certificate. Ask others for advice, sure, but the work is yours.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 726.03,
    "who": "Sam",
    "text": "So basically keep it small but deep, explain everything, and read the checklist twice.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 731.7,
    "who": "Nora",
    "text": "Perfect.",
    "section": "pitfalls"
   },
   {
-   "t": 0,
+   "t": 736.76,
    "who": "Sam",
    "text": "Okay three things to remember. Let me try. One: build a database about something I already track.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 743.28,
    "who": "Nora",
    "text": "Yes. Something you care about, so you know which questions it should answer. And keep it small but deep.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 750.28,
    "who": "Sam",
    "text": "Two: nouns are tables, verbs are relationships, and I draw it before I build it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 755.66,
    "who": "Nora",
    "text": "Right. The entity relationship diagram first. Then a normalized schema with constraints, and indexes and views only where your queries need them.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 765.42,
    "who": "Sam",
    "text": "Three: the design document is where I show my work.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 768.85,
    "who": "Nora",
    "text": "It's where you make your thinking visible. Purpose, scope, entities, relationships, optimizations, limitations, and the why behind each choice. Plus a video of no more than three minutes. Then the three files go in together.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 783.91,
    "who": "Sam",
    "text": "Huh. I think I could actually do this.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 786.47,
    "who": "Nora",
    "text": "You could. You've already done the hard part. Eight episodes of it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 791.33,
    "who": "Nora",
    "text": "And that's the season. We started with a grid pressed into clay, and we end with a database that's entirely yours.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 798.58,
    "who": "Sam",
    "text": "Thanks for asking all the obvious questions with me. Now go open the lessons, and build something you're proud of.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 805.83,
    "who": "Nora",
    "text": "Rows are things, columns are facts, and the design is yours. Thanks for listening to Table Talk.",
    "section": "outro"
   }
- ]
+ ],
+ "report": {
+  "total_s": 816.1,
+  "LUFS": -17.1,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 20.9
+ }
 }

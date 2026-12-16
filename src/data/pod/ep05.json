@@ -11,762 +11,766 @@
   "A view lives in the schema, a temporary view lives until you disconnect, and a CTE lives for one query.",
   "You can't change data through a view directly, but instead of triggers can redirect the change, for example into a soft deletion."
  ],
- "src": null,
- "total": 0,
- "pending": true,
- "words": 1935,
+ "src": "/media/pod/ep05.mp3",
+ "total": 725.32,
  "sections": [
   {
    "id": "cold",
    "title": "Cold open: The museum's storeroom",
-   "start": 0,
-   "dur": 0
+   "start": 0.0,
+   "dur": 43.9
   },
   {
    "id": "intro",
    "title": "Welcome",
-   "start": 0,
-   "dur": 0
+   "start": 49.733,
+   "dur": 16.09
   },
   {
    "id": "views",
    "title": "What a view is",
-   "start": 0,
-   "dur": 0
+   "start": 66.173,
+   "dur": 91.71
   },
   {
    "id": "aggregate",
    "title": "Aggregating and temporary views",
-   "start": 0,
-   "dur": 0
+   "start": 162.416,
+   "dur": 92.07
   },
   {
    "id": "cte",
    "title": "Common table expressions",
-   "start": 0,
-   "dur": 0
+   "start": 255.586,
+   "dur": 89.74
   },
   {
    "id": "partition",
    "title": "Partitioning",
-   "start": 0,
-   "dur": 0
+   "start": 349.859,
+   "dur": 65.44
   },
   {
    "id": "think",
    "title": "Securing",
-   "start": 0,
-   "dur": 0
+   "start": 416.399,
+   "dur": 59.39
   },
   {
    "id": "answer",
    "title": "A curtain, not a lock",
-   "start": 0,
-   "dur": 0
+   "start": 481.322,
+   "dur": 53.84
   },
   {
    "id": "softdelete",
    "title": "Soft deletion with views",
-   "start": 0,
-   "dur": 0
+   "start": 539.695,
+   "dur": 98.69
   },
   {
    "id": "recap",
    "title": "Three things to remember",
-   "start": 0,
-   "dur": 0
+   "start": 642.918,
+   "dur": 57.03
   },
   {
    "id": "outro",
    "title": "Next time",
-   "start": 0,
-   "dur": 0
+   "start": 700.298,
+   "dur": 20.88
   }
  ],
  "lines": [
   {
-   "t": 0,
+   "t": 0.0,
    "who": "Nora",
    "text": "Picture yourself in a big art museum. Room after room of paintings.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 4.24,
    "who": "Sam",
    "text": "Love it. Comfy shoes. Overpriced café.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 6.65,
    "who": "Nora",
    "text": "Here's something most visitors never think about. What's on the walls is usually only a small slice of what a big museum owns. Most of the collection sits in storage, on racks and in crates, behind locked doors.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 20.02,
    "who": "Sam",
    "text": "Wait really? So the galleries are the highlights reel.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 23.44,
    "who": "Nora",
    "text": "Pretty much. A curator picks what you see, puts it in a sensible order, and leaves out what's fragile or not ready. Nothing gets copied. It's one collection, shown a particular way.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 34.9,
    "who": "Sam",
    "text": "Same stuff. Different way of looking at it.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 37.63,
    "who": "Nora",
    "text": "Hold on to that phrase. Today we're building galleries for a database. In SQL they're called views.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 49.73,
    "who": "Nora",
    "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 54.73,
    "who": "Sam",
    "text": "And I'm Sam. Last time we wrote data, deleted it, and then sort of un-deleted it with soft deletion.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 61.66,
    "who": "Nora",
    "text": "And that comes back today, I promise. Episode five: viewing.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 66.17,
    "who": "Sam",
    "text": "Okay so what is a view?",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 67.61,
    "who": "Nora",
    "text": "A view is a virtual table, defined by a query. You write a query once, give it a name, and then ask it questions as if it were a table.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 76.06,
    "who": "Sam",
    "text": "So it's a saved query.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 77.43,
    "who": "Nora",
    "text": "A saved query that you can treat like a table. That's the sentence for today.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 82.25,
    "who": "Sam",
    "text": "But why bother? I could just type the query again.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 85.38,
    "who": "Nora",
    "text": "Take the course's example. A database of books longlisted for the International Booker Prize. Authors live in one table, books in another, and a third table in the middle, called authored, links them up.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 98.08,
    "who": "Sam",
    "text": "Because one author can write many books, and one book can have several authors. Many to many. Episode two!",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 104.71,
    "who": "Nora",
    "text": "Exactly. So to answer which books did Fernanda Melchor write, you either nest three queries inside each other, or you join all three tables, matching each primary key to the foreign key that points at it.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 117.47,
    "who": "Sam",
    "text": "Which works. But it's a mouthful every single time.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 120.66,
    "who": "Nora",
    "text": "So you write that join once, author names right beside book titles, and save it as a view called longlist. Now the question is short. Select title from longlist where name is Fernanda Melchor.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 132.67,
    "who": "Sam",
    "text": "Oh nice. That's nearly plain English.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 134.99,
    "who": "Nora",
    "text": "That's reason one for views. Simplifying. And a view takes up almost no space. The data stays in the real tables. The view is just the recipe.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 143.87,
    "who": "Nora",
    "text": "You can even sort it, either when you ask the view, or by putting order by inside the view itself.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 150.0,
    "who": "Sam",
    "text": "So basically a view is a shortcut with a nice name.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 153.19,
    "who": "Nora",
    "text": "A saved query you can treat like a table. Simplifying is reason number one.",
    "section": "views"
   },
   {
-   "t": 0,
+   "t": 162.42,
    "who": "Sam",
    "text": "Okay what's reason number two?",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 164.33,
    "who": "Nora",
    "text": "Aggregating. That's the fancy word for squashing lots of rows into a summary, like an average or a count.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 171.03,
    "who": "Sam",
    "text": "Group by! I remember that one.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 172.94,
    "who": "Nora",
    "text": "Group by. The longlist database also has a ratings table, where every single rating of a book is its own row. One book might have hundreds.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 181.81,
    "who": "Sam",
    "text": "And I want one number per book.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 183.79,
    "who": "Nora",
    "text": "So you average the ratings, grouped by book, rounded to two decimal places. Then you join in the books table to see each title and its year. One detail worth hearing once. The join happens first, then the grouping.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 197.44,
    "who": "Sam",
    "text": "Glue the tables together, then squash.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 199.87,
    "who": "Nora",
    "text": "Nicely put. Save that as a view called average book ratings, and you've got a tidy little leaderboard.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 206.38,
    "who": "Sam",
    "text": "But hang on. If people keep rating books, doesn't my view go out of date?",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 211.04,
    "who": "Nora",
    "text": "No and that's the lovely part. A view doesn't remember the answer. It remembers the question. Every time you query it, it runs against the live tables.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 220.67,
    "who": "Sam",
    "text": "Huh. So it's never stale.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 222.26,
    "who": "Nora",
    "text": "Never. Now sometimes you only want a view for a little while. Say you're exploring, and you want the average rating per year, built on top of that per book view. You don't want your experiments cluttering up the database.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 236.37,
    "who": "Sam",
    "text": "So what do I do?",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 237.39,
    "who": "Nora",
    "text": "Make a temporary view. It lasts until you close your connection to the database, and it never gets written into the schema, the database's official list of what's inside.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 248.23,
    "who": "Sam",
    "text": "So basically a scratch pad.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 249.96,
    "who": "Nora",
    "text": "A scratch pad. And remember: a view keeps the question, not the answer.",
    "section": "aggregate"
   },
   {
-   "t": 0,
+   "t": 255.59,
    "who": "Sam",
    "text": "You said temporary like there's something even more temporary.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 259.9,
    "who": "Nora",
    "text": "There is. It's called a common table expression. A CTE for short.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 264.43,
    "who": "Sam",
    "text": "That name is not helping.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 266.17,
    "who": "Nora",
    "text": "I know. Think of it as a view that lives for exactly one query. You start with the word with, give a name to a small query, and then use that name in the main query underneath. When the query finishes, it's gone.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 280.93,
    "who": "Sam",
    "text": "Okay let me line these up. A regular view lives where?",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 284.69,
    "who": "Nora",
    "text": "In the schema, until you remove it. That's drop view, by the way.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 289.21,
    "who": "Sam",
    "text": "A temporary view lives until I disconnect. And a CTE lives for one query.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 294.29,
    "who": "Nora",
    "text": "Perfect. Here's a way to hold it. A regular view is a sign painted on the wall. A temporary view is a sticky note you peel off when you go home. A CTE is a note in the margin of one page.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 307.31,
    "who": "Sam",
    "text": "And the course redoes the average per year that way, right?",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 311.42,
    "who": "Nora",
    "text": "It does. It drops the average book ratings view, rebuilds it as a CTE at the top of the query, and then averages those per book numbers by year. Same answer. Nothing left behind.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 323.81,
    "who": "Sam",
    "text": "When would I pick a CTE over a view?",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 326.32,
    "who": "Nora",
    "text": "When you need a helper table for one question and you'll never use it again. It also keeps a long query readable, because you name the pieces before you use them.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 337.6,
    "who": "Sam",
    "text": "Name the pieces first. That's honestly how I cook.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 341.08,
    "who": "Nora",
    "text": "Three lifetimes, then. Forever, this session, this one query.",
    "section": "cte"
   },
   {
-   "t": 0,
+   "t": 349.86,
    "who": "Sam",
    "text": "Reason number three?",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 351.15,
    "who": "Nora",
    "text": "Partitioning. That means splitting data into smaller pieces, usually for a particular person, or a particular page in an app.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 359.25,
    "who": "Sam",
    "text": "Like what?",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 359.9,
    "who": "Nora",
    "text": "Think of the prize's website. It has a page for each year's longlist. But in the database, every year sits together in one books table.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 368.65,
    "who": "Sam",
    "text": "So you'd want a view per year.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 370.59,
    "who": "Nora",
    "text": "Exactly. The course makes a view whose name is just the year, twenty twenty-two. It holds the ID and title of every book where the year is twenty twenty-two. That page asks the view, and never has to think about other years.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 385.11,
    "who": "Sam",
    "text": "Oh that's tidy. One table underneath. Lots of little windows on top.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 389.51,
    "who": "Nora",
    "text": "Lots of windows. Now Sam, can you update a view? Change a title through it?",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 394.37,
    "who": "Sam",
    "text": "I'm going to guess yes. It looks like a table.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 397.35,
    "who": "Nora",
    "text": "Good guess, but no, at least not in SQLite. A view holds no data of its own, so there's nothing in it to change. You update the real table underneath, and the view shows the change next time you look.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 410.31,
    "who": "Sam",
    "text": "Right. It's a window, not a room.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 412.45,
    "who": "Nora",
    "text": "I love that. A view is a window, not a room.",
    "section": "partition"
   },
   {
-   "t": 0,
+   "t": 416.4,
    "who": "Sam",
    "text": "You said four reasons. What's the last one?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 419.37,
    "who": "Nora",
    "text": "Securing. Imagine a rideshare company. It has a rides table, with where each ride started, where it ended, and the rider's name.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 428.21,
    "who": "Sam",
    "text": "And somebody wants to find the most popular routes.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 431.73,
    "who": "Nora",
    "text": "An analyst. They need the routes. Do they need the names?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 435.67,
    "who": "Sam",
    "text": "Nope. None of their business.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 437.67,
    "who": "Nora",
    "text": "Right. Names are personally identifiable information, or PII. Anything that points to a real person. Companies can't just hand that around.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 447.27,
    "who": "Sam",
    "text": "So you make a view without the name column.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 450.24,
    "who": "Nora",
    "text": "A view called analysis. It shows the origin and the destination, and where the rider's name would be, it just says Anonymous on every row. The analyst gets the view.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 461.63,
    "who": "Sam",
    "text": "Done. Data safe.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 462.74,
    "who": "Nora",
    "text": "Here's one to think about. We're in SQLite, and we've handed the analyst this view. Are the riders' names actually safe now?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 471.3,
    "who": "Sam",
    "text": "Hmm. I want to say yes. But you're asking, so.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 474.48,
    "who": "Nora",
    "text": "Take a few seconds.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 481.32,
    "who": "Nora",
    "text": "Not in SQLite. SQLite has no access control, no way to say this person may see the view but not the table. If the analyst can open the database, they can query the rides table directly.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 493.8,
    "who": "Sam",
    "text": "Oh. So the view is a curtain, not a lock.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 496.57,
    "who": "Nora",
    "text": "Good way to put it. Bigger database systems do have user accounts and permissions, so you can grant someone the view and nothing else. We'll meet that in episode seven.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 507.9,
    "who": "Sam",
    "text": "And then it's really safe?",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 509.66,
    "who": "Nora",
    "text": "Safer. One caution from history. In two thousand six, AOL released millions of search queries for researchers, with names swapped for numbers. Reporters at the New York Times still worked out who one searcher was, just from what she'd searched for.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 526.39,
    "who": "Sam",
    "text": "Wow. From the searches alone.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 528.35,
    "who": "Nora",
    "text": "So hiding the name column is a good start, not a guarantee. Securing is about deciding who sees what.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 539.7,
    "who": "Sam",
    "text": "Okay you promised soft deletion was coming back.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 542.8,
    "who": "Nora",
    "text": "It is. Quick reminder. A soft deletion means you don't really remove a row. You add a column called deleted, set to zero by default, and flip it to one when something goes.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 553.92,
    "who": "Sam",
    "text": "Like the recycle bin instead of the shredder.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 556.83,
    "who": "Nora",
    "text": "The course uses a database from Boston's Museum of Fine Arts. An artwork called Farmers working at dawn gets soft deleted. Still in the collections table, just flagged.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 567.7,
    "who": "Sam",
    "text": "A museum again! But now everyone has to remember to say where deleted is zero.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 572.74,
    "who": "Nora",
    "text": "Someone will forget. So you make a view, current collections, showing only rows where deleted is zero. Flagged rows simply aren't there.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 581.54,
    "who": "Sam",
    "text": "Nice. But what if someone deletes a row from the view? You said views can't be changed.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 587.16,
    "who": "Nora",
    "text": "That's where triggers come back from last episode. A special kind called an instead of trigger. Someone deletes from the view, and the trigger says, instead of that, go to the real table and set deleted to one.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 600.75,
    "who": "Sam",
    "text": "Ha. So deleting through the view is secretly a soft delete.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 604.56,
    "who": "Nora",
    "text": "Exactly. Inserting uses two triggers. If the artwork's accession number, the museum's own ID for a piece, is already in the table, deleted just flips back to zero. If it's new, a fresh row goes into the real table.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 618.4,
    "who": "Sam",
    "text": "How does it know which case?",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 620.21,
    "who": "Nora",
    "text": "A condition, written with the word when. And inside a trigger, old means the row being removed, and new means the row coming in.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 628.49,
    "who": "Sam",
    "text": "So the view looks like a normal table, and triggers do the paperwork behind it.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 633.6,
    "who": "Nora",
    "text": "That's it. A view plus instead of triggers gives you a table that behaves.",
    "section": "softdelete"
   },
   {
-   "t": 0,
+   "t": 642.92,
    "who": "Sam",
    "text": "Okay three things to remember. Let me try.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 645.79,
    "who": "Nora",
    "text": "Go for it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 646.48,
    "who": "Sam",
    "text": "One. A view is a saved query you can treat like a table. It stores the question, not the answer.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 653.05,
    "who": "Nora",
    "text": "Perfect. Which is why it's always up to date. And since it holds no data, you never update the view itself. You update the table underneath.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 662.64,
    "who": "Sam",
    "text": "Window, not a room.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 663.94,
    "who": "Sam",
    "text": "Two. Four reasons to use one. Simplifying, aggregating, partitioning and securing.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 669.55,
    "who": "Nora",
    "text": "Yes. Though in SQLite, securing is a curtain, not a lock. Real permissions come with bigger systems.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 676.4,
    "who": "Sam",
    "text": "Three. Views live in the schema, temporary views live until you disconnect, and CTEs live for one query.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 683.52,
    "who": "Nora",
    "text": "All true. And I'll sneak in a bonus. You can't change data through a view directly, but instead of triggers can redirect the change. That's how soft deletion gets painless.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 695.29,
    "who": "Sam",
    "text": "Four things. Look at me overachieving.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 697.89,
    "who": "Nora",
    "text": "Overachieving is allowed here.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 700.3,
    "who": "Nora",
    "text": "Next time, episode six: optimizing. Why some queries take ages, and how a thing called an index makes them fast.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 707.41,
    "who": "Sam",
    "text": "And what happens when two people change the same data at the very same moment. I'm told it gets dramatic.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 714.07,
    "who": "Nora",
    "text": "Mildly dramatic. Until then, look at your favourite apps and spot the views. Thanks for listening to Table Talk.",
    "section": "outro"
   }
- ]
+ ],
+ "report": {
+  "total_s": 725.3,
+  "LUFS": -17.1,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 20.9
+ }
 }

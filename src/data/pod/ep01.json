@@ -12,7 +12,7 @@
   "Aggregate functions like count and average boil many rows down to one answer."
  ],
  "src": "/media/pod/ep01.mp3",
- "total": 809.1,
+ "total": 807.16,
  "sections": [
   {
    "id": "cold",
@@ -41,49 +41,49 @@
   {
    "id": "select",
    "title": "Select and the star",
-   "start": 245.209,
+   "start": 241.776,
    "dur": 97.79
   },
   {
    "id": "where",
    "title": "Where: picking the rows",
-   "start": 347.532,
+   "start": 344.099,
    "dur": 94.26
   },
   {
    "id": "fuzzy",
    "title": "Missing, fuzzy and in between",
-   "start": 446.325,
-   "dur": 102.41
+   "start": 439.459,
+   "dur": 112.51
   },
   {
    "id": "think",
    "title": "Your turn",
-   "start": 553.268,
+   "start": 556.502,
    "dur": 38.56
   },
   {
    "id": "answer",
    "title": "Answer: your playlist is a table",
-   "start": 599.095,
+   "start": 600.595,
    "dur": 37.4
   },
   {
    "id": "sort",
    "title": "Sorting and summing up",
-   "start": 641.028,
+   "start": 639.095,
    "dur": 90.13
   },
   {
    "id": "recap",
    "title": "Three things to remember",
-   "start": 735.691,
+   "start": 733.758,
    "dur": 49.02
   },
   {
    "id": "outro",
    "title": "Next time",
-   "start": 785.061,
+   "start": 783.128,
    "dur": 19.89
   }
  ],
@@ -329,628 +329,628 @@
    "section": "sql"
   },
   {
-   "t": 245.21,
+   "t": 241.78,
    "who": "Sam",
    "text": "Okay. First word?",
    "section": "select"
   },
   {
-   "t": 246.36,
+   "t": 242.92,
    "who": "Nora",
    "text": "Select. As in, select star from longlist.",
    "section": "select"
   },
   {
-   "t": 249.13,
+   "t": 245.7,
    "who": "Sam",
    "text": "Star meaning what?",
    "section": "select"
   },
   {
-   "t": 250.35,
+   "t": 246.91,
    "who": "Nora",
    "text": "Star means everything. Every column. You get the whole table back, row after row.",
    "section": "select"
   },
   {
-   "t": 255.82,
+   "t": 252.39,
    "who": "Sam",
    "text": "That's a lot of books.",
    "section": "select"
   },
   {
-   "t": 257.31,
+   "t": 253.87,
    "who": "Nora",
    "text": "So usually you're pickier. Instead of star you name the columns you want. Select title. Or select title and author. Now you get just those two columns.",
    "section": "select"
   },
   {
-   "t": 267.51,
+   "t": 264.08,
    "who": "Sam",
    "text": "Like asking the librarian for just the titles, not every card in the catalogue.",
    "section": "select"
   },
   {
-   "t": 272.85,
+   "t": 269.42,
    "who": "Nora",
    "text": "Nice. That's exactly it.",
    "section": "select"
   },
   {
-   "t": 274.47,
+   "t": 271.04,
    "who": "Sam",
    "text": "Wait. How do I even know what the columns are called?",
    "section": "select"
   },
   {
-   "t": 278.05,
+   "t": 274.62,
    "who": "Nora",
    "text": "Good question. A database can describe its own layout. That's called the schema, and the course shows you how to look at it later.",
    "section": "select"
   },
   {
-   "t": 286.84,
+   "t": 283.41,
    "who": "Sam",
    "text": "Okay. What else should I know?",
    "section": "select"
   },
   {
-   "t": 288.87,
+   "t": 285.43,
    "who": "Nora",
    "text": "Yes. A small detail that trips people up. Names of tables and columns go in double quotes. Actual text, like the word hardcover, goes in single quotes.",
    "section": "select"
   },
   {
-   "t": 299.07,
+   "t": 295.64,
    "who": "Sam",
    "text": "Double for names, single for text. Why does it matter?",
    "section": "select"
   },
   {
-   "t": 302.72,
+   "t": 299.29,
    "who": "Nora",
    "text": "Because the database has to know whether you mean a column called format or the plain word format. Numbers, like a year, need no quotes at all.",
    "section": "select"
   },
   {
-   "t": 312.38,
+   "t": 308.95,
    "who": "Sam",
    "text": "Got it. And do I have to shout the keywords in capitals?",
    "section": "select"
   },
   {
-   "t": 316.17,
+   "t": 312.74,
    "who": "Nora",
    "text": "SQLite doesn't mind. But the habit is capitals for keywords and lowercase for your own names. It just reads more easily.",
    "section": "select"
   },
   {
-   "t": 324.28,
+   "t": 320.85,
    "who": "Sam",
    "text": "And if the table has a million rows, select star floods my screen?",
    "section": "select"
   },
   {
-   "t": 328.74,
+   "t": 325.31,
    "who": "Nora",
    "text": "That's where limit comes in. Limit ten gives you only the first ten rows. A quick peek before you dive in.",
    "section": "select"
   },
   {
-   "t": 335.9,
+   "t": 332.47,
    "who": "Sam",
    "text": "So select picks the columns, and limit says how many rows.",
    "section": "select"
   },
   {
-   "t": 339.82,
+   "t": 336.39,
    "who": "Nora",
    "text": "Exactly. Select is where every question starts.",
    "section": "select"
   },
   {
-   "t": 347.53,
+   "t": 344.1,
    "who": "Sam",
    "text": "But what if I want specific books?",
    "section": "where"
   },
   {
-   "t": 350.07,
+   "t": 346.63,
    "who": "Nora",
    "text": "Then you add where. Where is a filter. You give it a condition, and only the rows that pass come back.",
    "section": "where"
   },
   {
-   "t": 357.67,
+   "t": 354.23,
    "who": "Sam",
    "text": "Like a bouncer checking every row at the door.",
    "section": "where"
   },
   {
-   "t": 361.09,
+   "t": 357.66,
    "who": "Nora",
    "text": "A very polite bouncer. Every single row gets asked the same question.",
    "section": "where"
   },
   {
-   "t": 366.23,
+   "t": 362.8,
    "who": "Sam",
    "text": "Like what?",
    "section": "where"
   },
   {
-   "t": 366.98,
+   "t": 363.55,
    "who": "Nora",
    "text": "Where year equals twenty twenty-three. Now you only get that year's longlist.",
    "section": "where"
   },
   {
-   "t": 372.72,
+   "t": 369.28,
    "who": "Sam",
    "text": "And no quotes on the year, because it's a number.",
    "section": "where"
   },
   {
-   "t": 376.37,
+   "t": 372.94,
    "who": "Nora",
    "text": "Right. You were listening.",
    "section": "where"
   },
   {
-   "t": 378.31,
+   "t": 374.87,
    "who": "Sam",
    "text": "And the opposite?",
    "section": "where"
   },
   {
-   "t": 379.57,
+   "t": 376.14,
    "who": "Nora",
    "text": "Not equals. Say, where format is not equal to hardcover. Or put the word not in front of the whole condition. Same result either way.",
    "section": "where"
   },
   {
-   "t": 389.48,
+   "t": 386.05,
    "who": "Sam",
    "text": "Okay. Can I stack conditions?",
    "section": "where"
   },
   {
-   "t": 391.64,
+   "t": 388.21,
    "who": "Nora",
    "text": "With and, and with or. And means both must be true. Or means at least one.",
    "section": "where"
   },
   {
-   "t": 397.16,
+   "t": 393.73,
    "who": "Sam",
    "text": "So books from twenty twenty-two or twenty twenty-three.",
    "section": "where"
   },
   {
-   "t": 401.26,
+   "t": 397.82,
    "who": "Nora",
    "text": "Right. Now add, and not hardcover. Here's the catch. And sticks together more tightly than or. So the database reads it as: all of twenty twenty-two, plus the twenty twenty-three books that aren't hardcover.",
    "section": "where"
   },
   {
-   "t": 416.68,
+   "t": 413.25,
    "who": "Sam",
    "text": "Oh. Like a pizza order. Pepperoni or mushroom, with extra cheese.",
    "section": "where"
   },
   {
-   "t": 421.52,
+   "t": 418.09,
    "who": "Nora",
    "text": "Perfect. Extra cheese on both, or only on the mushroom? Parentheses settle it. Wrap the two years together, then add the hardcover rule.",
    "section": "where"
   },
   {
-   "t": 431.66,
+   "t": 428.23,
    "who": "Sam",
    "text": "So basically parentheses say which bits belong together.",
    "section": "where"
   },
   {
-   "t": 435.83,
+   "t": 432.4,
    "who": "Nora",
    "text": "Yes. And here's the big picture. Select picks the columns. Where picks the rows.",
    "section": "where"
   },
   {
-   "t": 446.32,
+   "t": 439.46,
    "who": "Sam",
    "text": "What if a value just isn't there?",
    "section": "fuzzy"
   },
   {
-   "t": 448.8,
+   "t": 441.83,
    "who": "Nora",
    "text": "That's null. Null means missing. No value at all. Some books on the list have no translator recorded, so their translator is null.",
    "section": "fuzzy"
   },
   {
-   "t": 458.56,
+   "t": 451.15,
    "who": "Sam",
    "text": "So I'd write where translator equals null?",
    "section": "fuzzy"
   },
   {
-   "t": 461.72,
+   "t": 454.17,
    "who": "Nora",
    "text": "Natural guess, but no. Null isn't a value, so nothing equals it. Not even another null. You ask is null, or is not null.",
    "section": "fuzzy"
   },
   {
-   "t": 470.73,
+   "t": 462.78,
    "who": "Sam",
    "text": "Huh. Is null. Got it.",
    "section": "fuzzy"
   },
   {
-   "t": 472.3,
+   "t": 464.29,
    "who": "Nora",
    "text": "Next, fuzzy matching. Say you want every title with the word love in it. For that there's like.",
    "section": "fuzzy"
   },
   {
-   "t": 479.44,
+   "t": 471.1,
    "who": "Sam",
    "text": "Like. As in sort of like?",
    "section": "fuzzy"
   },
   {
-   "t": 481.31,
+   "t": 472.9,
    "who": "Nora",
-   "text": "Exactly that. Like has two wildcards. A percent sign means any number of characters, even none. So percent, love, percent finds love anywhere in a title.",
+   "text": "Exactly that. Like comes with two wildcards. The first, the percent sign, means anything can go here, or nothing at all. So you ask for anything, then love, then anything. That finds love anywhere in a title.",
    "section": "fuzzy"
   },
   {
-   "t": 492.8,
+   "t": 487.82,
    "who": "Sam",
    "text": "And the other one?",
    "section": "fuzzy"
   },
   {
-   "t": 494.15,
+   "t": 489.11,
    "who": "Nora",
-   "text": "An underscore means exactly one character. P, underscore, R, E matches Pyre. But also Pure, or Pore.",
+   "text": "The second, an underscore, is a blank for exactly one letter. Say you can't remember if a book is Pyre, with a y, or Pire, with an i. Keep the P and the end, leave a one-letter blank in the middle, and it finds either.",
    "section": "fuzzy"
   },
   {
-   "t": 501.66,
+   "t": 504.75,
    "who": "Sam",
-   "text": "Like a crossword with blank squares.",
+   "text": "Like a crossword with a blank square.",
    "section": "fuzzy"
   },
   {
-   "t": 504.36,
+   "t": 507.41,
    "who": "Nora",
-   "text": "Ha, yes. One trap. Titles starting with The and then a percent also catch Their and They. Add a space before the percent and you get just the word The.",
+   "text": "Ha, yes. One trap. Ask for titles that start with the three letters of The, and you also catch Their and They. Ask for The followed by a space, and you get only the actual word The.",
    "section": "fuzzy"
   },
   {
-   "t": 515.7,
+   "t": 520.4,
    "who": "Sam",
    "text": "Sneaky.",
    "section": "fuzzy"
   },
   {
-   "t": 516.23,
+   "t": 520.9,
    "who": "Nora",
    "text": "Oh, and one quirk. In SQLite, like ignores capital letters, but equals doesn't. Other systems can be set up differently, so it's worth checking.",
    "section": "fuzzy"
   },
   {
-   "t": 527.04,
+   "t": 531.23,
    "who": "Sam",
    "text": "Noted. Like is relaxed, equals is strict.",
    "section": "fuzzy"
   },
   {
-   "t": 530.12,
+   "t": 534.17,
    "who": "Nora",
    "text": "Last, ranges. Greater than, less than, and between. Books from twenty nineteen to twenty twenty-two. Between includes both ends.",
    "section": "fuzzy"
   },
   {
-   "t": 539.73,
+   "t": 543.36,
    "who": "Sam",
    "text": "Or books rated above four. Or under three hundred pages.",
    "section": "fuzzy"
   },
   {
-   "t": 543.93,
+   "t": 547.38,
    "who": "Nora",
    "text": "Exactly. Missing is null, fuzzy is like, and ranges are between.",
    "section": "fuzzy"
   },
   {
-   "t": 553.27,
+   "t": 556.5,
    "who": "Nora",
    "text": "Let's pause and try something.",
    "section": "think"
   },
   {
-   "t": 555.55,
+   "t": 558.78,
    "who": "Sam",
    "text": "Uh oh. A quiz?",
    "section": "think"
   },
   {
-   "t": 556.61,
+   "t": 559.84,
    "who": "Nora",
    "text": "A friendly one. So far we have select and from, limit, where, and and or, is null, like and between. That's already a lot of asking power.",
    "section": "think"
   },
   {
-   "t": 567.08,
+   "t": 570.32,
    "who": "Sam",
    "text": "It does feel like a toolbox now.",
    "section": "think"
   },
   {
-   "t": 569.51,
+   "t": 572.75,
    "who": "Nora",
    "text": "Good. Open your music app. Not for real, just in your head. What's a row, and what are the columns?",
    "section": "think"
   },
   {
-   "t": 577.03,
+   "t": 580.26,
    "who": "Sam",
    "text": "Okay. I've got a picture. Lots of songs.",
    "section": "think"
   },
   {
-   "t": 580.06,
+   "t": 583.3,
    "who": "Nora",
    "text": "And a bonus. You want every song you liked that's under three minutes. Which of today's words would you reach for?",
    "section": "think"
   },
   {
-   "t": 588.72,
+   "t": 591.95,
    "who": "Sam",
    "text": "Hmm. Give me a second.",
    "section": "think"
   },
   {
-   "t": 590.39,
+   "t": 593.62,
    "who": "Nora",
    "text": "Take a few seconds.",
    "section": "think"
   },
   {
-   "t": 599.1,
+   "t": 600.6,
    "who": "Nora",
    "text": "Every song is a row. The title, the artist, the length, whether you liked it. Those are the columns.",
    "section": "answer"
   },
   {
-   "t": 606.29,
+   "t": 607.79,
    "who": "Sam",
    "text": "Got that one.",
    "section": "answer"
   },
   {
-   "t": 607.22,
+   "t": 608.72,
    "who": "Nora",
    "text": "And the bonus. You'd select the titles. Then a where with two conditions joined by and. One for liked. One saying the length is less than three minutes.",
    "section": "answer"
   },
   {
-   "t": 618.15,
+   "t": 619.65,
    "who": "Sam",
    "text": "I had where and and. I forgot the less than.",
    "section": "answer"
   },
   {
-   "t": 621.32,
+   "t": 622.82,
    "who": "Nora",
    "text": "Close enough. And notice what you just did. You turned a wish into a query. Show me the short songs I liked. That's a question, and a query is just a question.",
    "section": "answer"
   },
   {
-   "t": 632.75,
+   "t": 634.25,
    "who": "Sam",
    "text": "I will never look at my playlist the same way again.",
    "section": "answer"
   },
   {
-   "t": 641.03,
+   "t": 639.1,
    "who": "Sam",
    "text": "Can I sort the results?",
    "section": "sort"
   },
   {
-   "t": 642.75,
+   "t": 640.82,
    "who": "Nora",
    "text": "Yes. Order by. Order by rating gives you the lowest first. That's ascending, the default.",
    "section": "sort"
   },
   {
-   "t": 649.43,
+   "t": 647.5,
    "who": "Sam",
    "text": "So smallest first, unless I say otherwise.",
    "section": "sort"
   },
   {
-   "t": 652.59,
+   "t": 650.65,
    "who": "Nora",
    "text": "Exactly.",
    "section": "sort"
   },
   {
-   "t": 653.19,
+   "t": 651.25,
    "who": "Sam",
    "text": "And the best books first?",
    "section": "sort"
   },
   {
-   "t": 655.06,
+   "t": 653.13,
    "who": "Nora",
    "text": "Add descending. Order by rating descending, limit ten, and you have a top ten.",
    "section": "sort"
   },
   {
-   "t": 660.92,
+   "t": 658.98,
    "who": "Sam",
    "text": "What about ties?",
    "section": "sort"
   },
   {
-   "t": 662.12,
+   "t": 660.18,
    "who": "Nora",
    "text": "Add a second column as a tie-breaker. Rating first, then number of votes. Each one gets its own direction.",
    "section": "sort"
   },
   {
-   "t": 670.07,
+   "t": 668.14,
    "who": "Sam",
    "text": "Nice. And what if I don't want a list at all? Just one number?",
    "section": "sort"
   },
   {
-   "t": 674.72,
+   "t": 672.79,
    "who": "Nora",
    "text": "Then you want an aggregate function. It takes many rows and boils them down to one value. Count, average, min, max and sum.",
    "section": "sort"
   },
   {
-   "t": 683.95,
+   "t": 682.02,
    "who": "Sam",
    "text": "So the average rating of all the books.",
    "section": "sort"
   },
   {
-   "t": 686.88,
+   "t": 684.95,
    "who": "Nora",
    "text": "Exactly. You'll get a long messy decimal, so you wrap it in round, to two places. And with the word as, you give the result a friendly name, like average rating.",
    "section": "sort"
   },
   {
-   "t": 698.96,
+   "t": 697.03,
    "who": "Sam",
    "text": "And count just counts rows?",
    "section": "sort"
   },
   {
-   "t": 700.99,
+   "t": 699.06,
    "who": "Nora",
    "text": "Count star counts every row. But count translator skips the nulls, so you get fewer.",
    "section": "sort"
   },
   {
-   "t": 707.29,
+   "t": 705.36,
    "who": "Sam",
    "text": "Oh. Null strikes again.",
    "section": "sort"
   },
   {
-   "t": 709.02,
+   "t": 707.09,
    "who": "Nora",
    "text": "It does. And if publishers repeat, count distinct publisher counts each one only once.",
    "section": "sort"
   },
   {
-   "t": 715.47,
+   "t": 713.54,
    "who": "Sam",
    "text": "Okay. What's the max of a title? The longest one?",
    "section": "sort"
   },
   {
-   "t": 719.15,
+   "t": 717.22,
    "who": "Nora",
    "text": "Good guess, but no. It's the last one alphabetically. Min is the first.",
    "section": "sort"
   },
   {
-   "t": 724.48,
+   "t": 722.55,
    "who": "Sam",
    "text": "So order by sorts the rows, and aggregates squash them into one answer.",
    "section": "sort"
   },
   {
-   "t": 729.81,
+   "t": 727.87,
    "who": "Nora",
    "text": "That's it exactly.",
    "section": "sort"
   },
   {
-   "t": 735.69,
+   "t": 733.76,
    "who": "Nora",
    "text": "Okay. Three things to remember. Want to try?",
    "section": "recap"
   },
   {
-   "t": 738.83,
+   "t": 736.9,
    "who": "Sam",
    "text": "Sure. One. A database is rows and columns. Rows are things, columns are facts.",
    "section": "recap"
   },
   {
-   "t": 744.4,
+   "t": 742.46,
    "who": "Nora",
    "text": "Yes. And a query is just a question you ask that table.",
    "section": "recap"
   },
   {
-   "t": 748.32,
+   "t": 746.39,
    "who": "Sam",
    "text": "Two. Select picks the columns, where picks the rows.",
    "section": "recap"
   },
   {
-   "t": 752.03,
+   "t": 750.1,
    "who": "Nora",
    "text": "Right. Then limit gives you a quick peek, order by sorts, and aggregates like count and average squash it all into one number.",
    "section": "recap"
   },
   {
-   "t": 761.02,
+   "t": 759.09,
    "who": "Sam",
    "text": "Got it. Three. Null means zero.",
    "section": "recap"
   },
   {
-   "t": 763.23,
+   "t": 761.3,
    "who": "Nora",
    "text": "Careful. Null isn't zero. Zero is a value. Null means missing, no value at all. And since nothing equals null, you ask is null.",
    "section": "recap"
   },
   {
-   "t": 772.3,
+   "t": 770.36,
    "who": "Sam",
    "text": "Missing, not zero. Is null, not equals null.",
    "section": "recap"
   },
   {
-   "t": 775.44,
+   "t": 773.5,
    "who": "Nora",
    "text": "Think of an empty box on a form. Nobody wrote zero. Nobody wrote anything. That's the one people trip on for years. Now you won't.",
    "section": "recap"
   },
   {
-   "t": 785.06,
+   "t": 783.13,
    "who": "Nora",
    "text": "Next time, one table isn't enough. Books have authors. Authors write many books. So how do tables talk to each other?",
    "section": "outro"
   },
   {
-   "t": 792.95,
+   "t": 791.02,
    "who": "Sam",
    "text": "Table Talk. I see what you did there.",
    "section": "outro"
   },
   {
-   "t": 795.44,
+   "t": 793.51,
    "who": "Nora",
    "text": "Took me ages. Episode two is relating. Until then, try spotting the rows and columns in the apps you use. Thanks for listening to Table Talk.",
    "section": "outro"
   }
  ],
  "report": {
-  "total_s": 809.1,
-  "LUFS": -17.1,
+  "total_s": 807.2,
+  "LUFS": -17.0,
   "TP": -1.3,
-  "music_under_voice_median_dB": 22.1
+  "music_under_voice_median_dB": 21.8
  }
 }

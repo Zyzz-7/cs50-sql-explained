@@ -11,810 +11,814 @@
   "Deleting only marks space as free; vacuum actually shrinks the database.",
   "A transaction is all or nothing: commit keeps it, rollback undoes it, and locks make transactions take turns."
  ],
- "src": null,
- "total": 0,
- "pending": true,
- "words": 2106,
+ "src": "/media/pod/ep06.mp3",
+ "total": 817.95,
  "sections": [
   {
    "id": "cold",
    "title": "Cold open: The phone book problem",
-   "start": 0,
-   "dur": 0
+   "start": 0.0,
+   "dur": 51.22
   },
   {
    "id": "intro",
    "title": "Welcome",
-   "start": 0,
-   "dur": 0
+   "start": 57.053,
+   "dur": 22.25
   },
   {
    "id": "index",
    "title": "Scans and indexes",
-   "start": 0,
-   "dur": 0
+   "start": 79.653,
+   "dur": 104.21
   },
   {
    "id": "covering",
    "title": "Across tables, and covering indexes",
-   "start": 0,
-   "dur": 0
+   "start": 188.396,
+   "dur": 87.81
   },
   {
    "id": "trees",
    "title": "B trees, and what indexes cost",
-   "start": 0,
-   "dur": 0
+   "start": 277.306,
+   "dur": 97.21
   },
   {
    "id": "vacuum",
    "title": "Partial indexes and vacuum",
-   "start": 0,
-   "dur": 0
+   "start": 379.049,
+   "dur": 91.05
   },
   {
    "id": "acid",
    "title": "Concurrency and transactions",
-   "start": 0,
-   "dur": 0
+   "start": 471.199,
+   "dur": 95.99
   },
   {
    "id": "think",
    "title": "Think: Alice is broke",
-   "start": 0,
-   "dur": 0
+   "start": 571.722,
+   "dur": 37.04
   },
   {
    "id": "answer",
    "title": "Answer: Roll it back",
-   "start": 0,
-   "dur": 0
+   "start": 614.295,
+   "dur": 39.35
   },
   {
    "id": "locks",
    "title": "Race conditions and locks",
-   "start": 0,
-   "dur": 0
+   "start": 654.745,
+   "dur": 96.79
   },
   {
    "id": "recap",
    "title": "Three things to remember",
-   "start": 0,
-   "dur": 0
+   "start": 756.068,
+   "dur": 39.41
   },
   {
    "id": "outro",
    "title": "Next time",
-   "start": 0,
-   "dur": 0
+   "start": 795.828,
+   "dur": 17.98
   }
  ],
  "lines": [
   {
-   "t": 0,
+   "t": 0.0,
    "who": "Nora",
    "text": "Quick question. Do you remember paper phone books?",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 3.36,
    "who": "Sam",
    "text": "The giant ones people used as doorstops? Sure.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 6.45,
    "who": "Nora",
    "text": "Those. Every name in town, sorted by surname. If you wanted the number for someone called Patel, it took you about ten seconds.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 14.99,
    "who": "Sam",
    "text": "Flip to P, then narrow it down.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 17.07,
    "who": "Nora",
    "text": "Right. Now flip the question around. You find a phone number scribbled on a napkin, and you want to know whose it is.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 24.94,
    "who": "Sam",
    "text": "Oh no. You'd have to read every single line.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 27.9,
    "who": "Nora",
    "text": "Every line on every page. Same book, same information. One question takes seconds and the other takes all weekend.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 35.56,
    "who": "Sam",
    "text": "Because it's sorted by name, not by number.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 38.45,
    "who": "Nora",
    "text": "Exactly. And that's today. How a database decides which questions get the fast lane, what that fast lane costs, and what happens when two people change the same data at the very same moment.",
    "section": "cold"
   },
   {
-   "t": 0,
+   "t": 57.05,
    "who": "Nora",
    "text": "This is Table Talk, the course on databases, explained by ear. I'm Nora.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 61.85,
    "who": "Sam",
    "text": "And I'm Sam, still asking the obvious questions. Last time we saved our favourite queries as views. I'm guessing today we make things faster?",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 71.24,
    "who": "Nora",
    "text": "Good guess. Episode six: optimizing. Faster queries, smaller databases, and lots of users who don't trip over each other.",
    "section": "intro"
   },
   {
-   "t": 0,
+   "t": 79.65,
    "who": "Sam",
    "text": "Okay so where do we start?",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 81.5,
    "who": "Nora",
    "text": "With a big database. The lecture uses a copy of IMDb, the Internet Movie Database. Movies, people, and a table called stars that links them.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 91.43,
    "who": "Sam",
    "text": "Stars. One of those in between tables from episode two? One actor, many movies. One movie, many actors.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 98.74,
    "who": "Nora",
    "text": "A junction table, yes. Now say we look up the movie Cars. Select star from movies, where the title is Cars.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 106.33,
    "who": "Nora",
    "text": "With a timer turned on, the lecture clocked it at about a tenth of a second.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 111.72,
    "who": "Sam",
    "text": "That sounds fast to me.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 113.35,
    "who": "Nora",
    "text": "For one lookup, sure. But underneath, the database did a scan. It read the movies table from the top, every row, one at a time, checking each title.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 123.85,
    "who": "Sam",
    "text": "The napkin problem. Reading the whole phone book.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 127.32,
    "who": "Nora",
    "text": "Exactly. And the fix is the one your textbooks use. An index. In a database, an index is a structure that speeds up finding rows. So you create an index on the title column of movies.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 140.31,
    "who": "Sam",
    "text": "And then?",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 140.94,
    "who": "Nora",
    "text": "Same query, almost eight times faster.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 143.64,
    "who": "Nora",
    "text": "And you can check its work. Put explain query plan in front of a query and the database shows you its plan. Before, it said scan. After, it says search, using the index. Drop the index and it's back to scan.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 158.32,
    "who": "Sam",
    "text": "Wait. Why wasn't there an index already?",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 161.16,
    "who": "Nora",
    "text": "For some columns there is. A primary key, the column that's unique for every row, gets one automatically. A plain column like title doesn't.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 171.09,
    "who": "Sam",
    "text": "So basically no index means read everything. An index means jump straight there.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 176.77,
    "who": "Nora",
    "text": "That's it. In episode one I said a database can jump straight to the row you want. Now you know how.",
    "section": "index"
   },
   {
-   "t": 0,
+   "t": 188.4,
    "who": "Sam",
    "text": "Okay. What about a question that needs several tables?",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 192.02,
    "who": "Nora",
    "text": "Let's find every movie Tom Hanks starred in. Three steps. Find his ID in people. Use it to find his movie IDs in stars. Then turn those into titles from movies.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 202.77,
    "who": "Sam",
    "text": "A question inside a question inside a question.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 205.93,
    "who": "Nora",
    "text": "Nested queries, yes. And explain query plan shows two scans. People gets scanned for the name, and stars gets scanned for his ID.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 214.6,
    "who": "Sam",
    "text": "Not movies?",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 215.34,
    "who": "Nora",
    "text": "Not movies. There we look up by ID, the primary key, and that's already indexed. So we add two indexes. One on name in people, one on person ID in stars.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 225.62,
    "who": "Sam",
    "text": "And now everything's a search.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 227.63,
    "who": "Nora",
    "text": "Everything's a search. And the plan says something new. Covering index.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 232.4,
    "who": "Sam",
    "text": "Covering. Like covering for a friend?",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 234.89,
    "who": "Nora",
    "text": "Not quite. A covering index holds everything the query needs, so the database never has to open the table at all. Picture a cookbook whose index lists the page for each recipe and also the cooking time.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 248.46,
    "who": "Sam",
    "text": "So if all I want is the cooking time I never flip to the page.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 252.62,
    "who": "Nora",
    "text": "One step instead of two. In stars, we search by person ID and we want movie ID. So we rebuild that index with both columns in it, person ID and movie ID.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 262.9,
    "who": "Sam",
    "text": "Now both are covering.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 264.38,
    "who": "Nora",
    "text": "Both covering. In the lecture, the Tom Hanks query got roughly ten times faster than with no indexes at all.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 271.64,
    "who": "Sam",
    "text": "So if the index already holds the answer, the table can stay closed.",
    "section": "covering"
   },
   {
-   "t": 0,
+   "t": 277.31,
    "who": "Sam",
    "text": "So why not index every column? Just in case?",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 280.23,
    "who": "Nora",
    "text": "Because indexes aren't free. Here's the key sentence of the episode. An index buys you faster reads, and you pay for it in space and in slower writes.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 290.19,
    "who": "Sam",
    "text": "Space first. Why does it take space?",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 292.58,
    "who": "Nora",
    "text": "Because an index is a copy. Picture every title from movies, copied, sorted alphabetically, with the ID of its row written next to each one.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 301.87,
    "who": "Sam",
    "text": "A sorted list. So you can do the phone book trick. Open in the middle, go left or right, halve it again.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 308.78,
    "who": "Nora",
    "text": "That's called binary search, and it's why sorted is fast. But a big index won't fit in one neat list. So it's split into many small pieces called nodes, connected like a tree.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 320.4,
    "who": "Sam",
    "text": "A tree. Upside down I assume.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 322.33,
    "who": "Nora",
    "text": "Always upside down in computer science. At the top is the root node, holding a few signposts. Titles before Frozen go this way. Between Frozen and Soul go that way. After Soul go over there.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 334.94,
    "who": "Sam",
    "text": "Like the signs in a big library. Floor, then aisle, then shelf.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 339.12,
    "who": "Nora",
    "text": "At the bottom are the leaf nodes, which don't point anywhere else. They hold the sorted titles and their IDs. This shape is called a B tree, a balanced tree, and it's how SQLite stores its indexes.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 352.21,
    "who": "Sam",
    "text": "And the slower writes?",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 353.67,
    "who": "Nora",
    "text": "Every time you insert a new movie, the database also walks down the tree, finds the right leaf, and slots the title in. More indexes, more trees to update.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 363.96,
    "who": "Sam",
    "text": "So reads get faster and writes get slower.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 366.75,
    "who": "Nora",
    "text": "Right. Faster reads, paid for in space and slower writes. So index the columns you actually search, not every column.",
    "section": "trees"
   },
   {
-   "t": 0,
+   "t": 379.05,
    "who": "Sam",
    "text": "Can I get the speed with less of the space?",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 381.68,
    "who": "Nora",
    "text": "Sometimes. With a partial index. That's an index that only includes some of the rows.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 386.89,
    "who": "Sam",
    "text": "Which rows?",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 387.57,
    "who": "Nora",
    "text": "The ones people actually ask about. On a movie site, people mostly look up new releases, not films from fifteen years ago. So the lecture indexes only the titles of movies from twenty twenty-three.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 399.64,
    "who": "Sam",
    "text": "Like the new releases shelf at the front of a bookshop.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 403.01,
    "who": "Nora",
    "text": "Nice. Small, and right where most people look. And by the way, indexes are part of the schema. Ask for the schema and they're listed right there with your tables.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 412.93,
    "who": "Sam",
    "text": "Okay now the opposite. If I delete an index, do I get the space back?",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 417.16,
    "who": "Nora",
    "text": "Here's the surprise. No. In the lecture, the movies file was about a hundred and fifty-eight megabytes. They dropped an index and checked again. Same size.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 426.66,
    "who": "Sam",
    "text": "What? Where did the space go?",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 428.43,
    "who": "Nora",
    "text": "When SQLite deletes something, it doesn't really erase it. It just marks that space as free for the next insert. Think of a suitcase. Take out half the clothes and the suitcase doesn't shrink.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 440.2,
    "who": "Sam",
    "text": "Unless you repack into a smaller bag.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 442.47,
    "who": "Nora",
    "text": "That's vacuum. A command that cleans up the deleted space and shrinks the file. After dropping all the indexes and vacuuming, the file came down to around a hundred megabytes.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 453.19,
    "who": "Sam",
    "text": "And before a vacuum, the deleted stuff is still physically in there?",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 457.35,
    "who": "Nora",
    "text": "Often, yes. That's how forensics experts recover files people thought were deleted. After a vacuum in SQLite though, those rows are gone for good.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 466.3,
    "who": "Sam",
    "text": "So deleted means marked as free. Vacuumed means actually gone.",
    "section": "vacuum"
   },
   {
-   "t": 0,
+   "t": 471.2,
    "who": "Sam",
    "text": "Okay, the other half. Two people at the same moment?",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 474.87,
    "who": "Nora",
    "text": "That's concurrency. A database handling lots of queries and changes at the same time. A website, a bank, a ticket shop. Thousands of people in the same second.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 486.09,
    "who": "Sam",
    "text": "The concert tickets from episode one.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 488.7,
    "who": "Nora",
    "text": "Exactly those. Now take a bank. A table of accounts and balances. Alice wants to send Bob ten dollars. That's two changes. Add ten to Bob. Subtract ten from Alice.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 500.21,
    "who": "Sam",
    "text": "Two updates. Like in episode four.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 502.61,
    "who": "Nora",
    "text": "Right. Now imagine someone adds up all the money right between those two updates.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 508.32,
    "who": "Sam",
    "text": "Bob's got his ten and Alice hasn't lost hers yet. The bank has ten dollars that don't exist.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 514.82,
    "who": "Nora",
    "text": "Money out of thin air. To anyone watching, both changes should seem to happen at once. That's a transaction. A single unit of work that can't be broken into smaller pieces. You say begin transaction, then your updates, then commit.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 531.12,
    "who": "Sam",
    "text": "And until you commit?",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 532.6,
    "who": "Nora",
    "text": "Nobody sees any of it. Transactions promise four things, and the acronym is ACID. Atomicity: all or nothing. Consistency: never break the database's rules, its constraints. Isolation: transactions running at once can't interfere. Durability: once committed, it stays, even if something crashes a second later.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 554.41,
    "who": "Sam",
    "text": "So, all or nothing, follows the rules, no meddling, and it sticks.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 559.07,
    "who": "Nora",
    "text": "Better than my version. If you remember one sentence from this half, make it this. A transaction is all or nothing.",
    "section": "acid"
   },
   {
-   "t": 0,
+   "t": 571.72,
    "who": "Sam",
    "text": "Okay. Quiz me. Make it a money one.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 574.18,
    "who": "Nora",
    "text": "This one's for you too, listener. Alice has sent Bob everything, so her balance is zero. And the accounts table has a constraint, one of those rules from episode three, saying a balance can never go below zero.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 588.94,
    "who": "Sam",
    "text": "Uh oh. I see where this is going. Alice is about to have a bad day.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 593.65,
    "who": "Nora",
    "text": "Alice tries to send Bob another ten anyway. Begin transaction. Add ten to Bob. That works. Then subtract ten from Alice. What happens? And what should happen to Bob's extra ten?",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 606.09,
    "who": "Sam",
    "text": "Hmm. Okay thinking.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 607.43,
    "who": "Nora",
    "text": "Take a few seconds.",
    "section": "think"
   },
   {
-   "t": 0,
+   "t": 614.29,
    "who": "Nora",
    "text": "The second update fails, because Alice's balance would drop below zero and that breaks the constraint. So Bob's extra ten has to go too.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 623.27,
    "who": "Sam",
    "text": "Because it's all or nothing.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 625.12,
    "who": "Nora",
    "text": "Exactly. Instead of commit, you end with rollback. Rollback undoes every change since begin transaction, back to how things were before.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 634.1,
    "who": "Sam",
    "text": "Like an undo button for the whole transfer.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 636.94,
    "who": "Nora",
    "text": "For the whole thing. That's how transactions stay consistent. Either every part lands or none of it does.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 643.87,
    "who": "Sam",
    "text": "So the books still add up. And Bob doesn't get free money. Sorry Bob.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 648.43,
    "who": "Nora",
    "text": "Bob will survive. A transaction is all or nothing, and rollback is the nothing.",
    "section": "answer"
   },
   {
-   "t": 0,
+   "t": 654.75,
    "who": "Sam",
    "text": "But what if two transactions run at the very same instant?",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 658.63,
    "who": "Nora",
    "text": "Then you can get a race condition. That's when several people read the same value at once, act on it, and the timing makes things go wrong.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 667.95,
    "who": "Sam",
    "text": "Example?",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 668.49,
    "who": "Nora",
    "text": "Imagine a couple sharing an account with a hundred dollars. They stand at two cash machines across town and both press withdraw a hundred at the same instant. Both machines check the balance. Both see a hundred.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 682.63,
    "who": "Sam",
    "text": "And both hand over the cash. The bank just lost a hundred dollars.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 687.05,
    "who": "Nora",
    "text": "And people try this on purpose. The lecture shows two users teaming up to exploit exactly that kind of gap. The cure is isolation. Transactions that touch the same data take turns, one after another.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 700.39,
    "who": "Sam",
    "text": "How does the database make them take turns?",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 703.27,
    "who": "Nora",
    "text": "Locks. Three states. Unlocked: nobody's using it. Shared: someone's reading, and other readers can join. Exclusive: someone's writing, and nobody else gets in. Not even to read.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 715.14,
    "who": "Sam",
    "text": "Like an office whiteboard. Everyone can read it together. But when someone's erasing and rewriting, everybody waits.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 722.91,
    "who": "Nora",
    "text": "Lovely. SQLite's locks are coarse. An exclusive lock covers the whole database, not just one table or row. You can even ask for one with begin exclusive transaction, and anyone else who tries to read gets told the database is locked.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 738.53,
    "who": "Sam",
    "text": "That sounds annoying.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 739.94,
    "who": "Nora",
    "text": "It is, which is why SQLite keeps exclusive locks as short as it can. A little waiting is the price of being correct.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 747.71,
    "who": "Sam",
    "text": "So readers can share. Writers get the room to themselves.",
    "section": "locks"
   },
   {
-   "t": 0,
+   "t": 756.07,
    "who": "Sam",
    "text": "Okay. Let me try the three things.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 758.54,
    "who": "Nora",
    "text": "Go for it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 759.27,
    "who": "Sam",
    "text": "One. An index is like the index in a book. It turns a scan into a search.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 764.58,
    "who": "Nora",
    "text": "Yes. It's stored as a B tree, and it has a price. It buys faster reads with space and slower writes. So index what you actually search.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 774.39,
    "who": "Sam",
    "text": "Two. Deleting doesn't shrink the file. You vacuum.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 778.03,
    "who": "Nora",
    "text": "Right. Deleted space is just marked free until a vacuum cleans it up.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 783.04,
    "who": "Sam",
    "text": "Three. A transaction is all or nothing. Commit to keep it, rollback to undo it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 788.79,
    "who": "Nora",
    "text": "And locks make transactions take turns, so no one wins a race they shouldn't. You've got it.",
    "section": "recap"
   },
   {
-   "t": 0,
+   "t": 795.83,
    "who": "Nora",
    "text": "Next time, we scale up. We step beyond SQLite to bigger systems like MySQL and PostgreSQL, and ask what happens when one computer isn't enough.",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 804.95,
    "who": "Sam",
    "text": "And who's allowed to see what, I'm guessing?",
    "section": "outro"
   },
   {
-   "t": 0,
+   "t": 807.75,
    "who": "Nora",
    "text": "That too. Bring your questions, because Sam certainly will. Thanks for listening to Table Talk.",
    "section": "outro"
   }
- ]
+ ],
+ "report": {
+  "total_s": 818.0,
+  "LUFS": -16.8,
+  "TP": -1.3,
+  "music_under_voice_median_dB": 23.3
+ }
 }
